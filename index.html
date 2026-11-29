@@ -54,7 +54,7 @@ header{position:relative}#openSettings{position:absolute;right:16px;top:12px;col
 /* Heritage: local system fonts, no network dependency */
 body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,input,output{font-family:inherit}header{padding:26px 56px 23px}header h1{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(25px,4vw,44px);letter-spacing:.085em;text-shadow:0 2px 2px #142c23}header > p{font-size:14px;letter-spacing:.035em;color:#f4ead8}header:after{content:"";display:block;width:min(240px,65%);height:1px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#c9a56a,transparent)}h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.015em}button,.file-button{font-weight:600;letter-spacing:.015em;box-shadow:0 2px 4px #30271922}button:disabled{box-shadow:none}#openSettings{box-shadow:none}#quizResponse{border-color:#c9a56a}#quizFeedback.result-ok,#quizFeedback.result-error{background:#f1ead9;border-color:#c9a56a}#quizFeedback.result-error h3{color:#a64440}#quizFeedback.result-ok h3{color:#286443}#quizFeedback td,#quizFeedback th{border-bottom-color:#bca77e}#quizFeedback td:nth-child(n+3),.result-loss,.pip-info{font-variant-numeric:tabular-nums}#quizFeedback tr.best{background:#d0e7ce}#quizGrid figcaption{font-weight:700}#quizAnswer legend{font-weight:600}#quizSelection{font-weight:600}
 
-/* 4.3.5: responsive training layout; original above equal answer choices */
+/* 4.4.0: responsive training layout; original above equal answer choices */
 .mode-training #quizGrid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px}
 .mode-training #quizGrid figure{min-width:0;width:100%;margin:0;padding:6px}
 .mode-training #quizGrid figure:first-child{grid-column:1/-1;grid-row:auto;justify-self:center;width:32%;max-width:440px;margin:0 auto 8px;border:1px solid #c9a56a;background:#f1ead9}
@@ -80,7 +80,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 <body>
 <header>
 <h1>BERTIL PRIME</h1>
-<p>Din personliga backgammontränare · Version 4.3.5</p>
+<p>Din personliga backgammontränare · Version 4.4.0</p>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p id="settingsStatus" aria-live="polite"></p></dialog></header>
 
 <main>
@@ -90,11 +90,11 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 <p>Nu ska vi se om Bertil kan tolka en riktig backgammonmatch.</p>
 
 <div class="panel">
-<label class="file-button" for="fileInput">📂 Välj SGF-fil</label>
-<input type="file" id="fileInput" accept=".sgf,.txt">
-<div id="fileName" class="small">Ingen fil vald</div>
+<label class="file-button" for="fileInput">📂 Importera matcher (SGF)</label>
+<input type="file" id="fileInput" accept=".sgf,.txt" multiple>
+<div id="fileName" class="small">Inga matcher importerade</div>
 
-<div id="gameSelectorArea" style="display:none;margin-top:15px">
+<details id="libraryPanel"><summary>Matchbibliotek</summary><p id="libraryStatus" aria-live="polite"></p><label>Match för analys: <select id="librarySelect"></select></label><button id="libraryDelete" disabled>Radera vald match</button><p class="small">Träningen använder hela biblioteket för vald spelare. Matcher sparas på denna enhet.</p></details><div id="gameSelectorArea" style="display:none;margin-top:15px">
 <label for="gameSelector">Välj parti i matchen:</label>
 <br><br>
 <select id="gameSelector"></select>
@@ -110,7 +110,7 @@ Ingen match inläst.
 </div>
 
 <div class="panel" id="analysisPanel" hidden><h3>Största equityförluster</h3><label for="analysisPlayer">Spelare: </label><select id="analysisPlayer"></select><p id="analysisSummary"></p><div id="analysisList"></div><p id="analysisDetail" style="white-space:pre-line"></p></div>
-<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.3.5</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
+<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.4.0</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
 xmlns="http://www.w3.org/2000/svg"
 role="img" aria-label="Backgammonbräde">
 
@@ -175,7 +175,7 @@ Träning: svar, självskattning och facit. Resultat sparas lokalt.
 "use strict";
 
 /* =====================================
-   BERTIL – VERSION 4.3.5
+   BERTIL – VERSION 4.4.0
    ===================================== */
 
 const NS="http://www.w3.org/2000/svg";
@@ -559,7 +559,7 @@ const analysisList=document.getElementById("analysisList");
 const analysisDetail=document.getElementById("analysisDetail");
 function initAnalysis(){
  analysisPlayer.replaceChildren();
- const names=[...new Set(loadedGames.flatMap(g=>[g.whiteName,g.blackName]))];
+ const names=[...new Set(libraryGames.flatMap(g=>[g.whiteName,g.blackName]))];
  for(const name of names){const o=document.createElement("option");o.value=name;o.textContent=name;analysisPlayer.append(o);}
  const own=names.find(n=>/cool\s*block/i.test(n));if(own)analysisPlayer.value=own;
  analysisPanel.hidden=false;renderAnalysis();document.getElementById("quizPanel").hidden=false;clearQuiz();document.getElementById("modeControls").hidden=false;setMode(false);
@@ -700,6 +700,7 @@ const nextButton=document.getElementById("nextButton");
 const lastButton=document.getElementById("lastButton");
 
 let loadedGames=[];
+let libraryGames=[];
 let currentGame=null;
 let currentIndex=0;
 
@@ -866,56 +867,20 @@ function resetInterface(){
    FILIMPORT
    ===================================== */
 
-fileInput.addEventListener("change",async event=>{
-
- const file=event.target.files[0];
- if(!file)return;
-
- resetInterface();
-
- fileName.textContent=file.name;
- setStatus("Bertil läser filen...");
-
- try{
-  const text=await file.text();
-
-  if(!text.includes("GM[6]")){
-   throw Error(
-    "Filen verkar inte innehålla backgammon-SGF"
-   );
-  }
-
-  const gameTexts=splitGames(text);
-
-  loadedGames=gameTexts.map((gameText,index)=>
-   parseGame(gameText,index+1)
-  );
-
-  gameSelector.innerHTML="";
-
-  loadedGames.forEach((game,index)=>{
-   const option=document.createElement("option");
-   option.value=index;
-   option.textContent=
-    `Parti ${index+1}: `+
-    `${game.whiteName} – ${game.blackName}`;
-   gameSelector.appendChild(option);
-  });
-
-  gameSelectorArea.style.display=
-   loadedGames.length>1?"block":"none";
-
-  selectGame(0);
-  initAnalysis();
-
- }catch(error){
-  setStatus(
-   "Kunde inte läsa filen: "+error.message,
-   "error"
-  );
-  console.error(error);
- }
-});
+// Persistent match library, separate from legacy training history.
+const profileId="local-default";
+let db=null, library=[], busy=false;
+const librarySelect=document.getElementById("librarySelect"), libraryStatus=document.getElementById("libraryStatus"), libraryDelete=document.getElementById("libraryDelete");
+function openLibrary(){return new Promise((resolve,reject)=>{const r=indexedDB.open("bertil.library",1);r.onupgradeneeded=()=>r.result.createObjectStore("matches",{keyPath:"id"});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Databasen är blockerad"));});}
+function dbAction(mode,action){return new Promise((resolve,reject)=>{const tx=db.transaction("matches",mode),req=action(tx.objectStore("matches"));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Lagring avbruten"));});}
+function parseLibraryFile(text){if(!text.includes("GM[6]"))throw Error("Inte backgammon-SGF");const games=splitGames(text).map((g,i)=>parseGame(g,i+1));if(games.some(g=>g.error))throw Error(games.find(g=>g.error).error);if(!games.some(g=>g.turns.some(t=>t.analysis)))throw Error("Ingen kompatibel sparad motoranalys");return games;}
+async function matchIdentity(games){const canonical=JSON.stringify(games.map(g=>[g.whiteName.trim().toLowerCase(),g.blackName.trim().toLowerCase(),g.turns.map(t=>[t.player,t.type,t.type==="event"?t.event:t.dice.slice().sort(),t.type==="move"?t.moves:[]])]));const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical));return profileId+":"+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");}
+function showLibraryMatch(){const entry=library.find(m=>m.id===librarySelect.value);if(!entry)return;const previousPlayer=analysisPlayer.value;const training=document.body.classList.contains("mode-training");resetInterface();loadedGames=entry.games;fileName.textContent=`${library.length} matcher · ${libraryGames.length} partier`;loadedGames.forEach((g,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`Parti ${i+1}: ${g.whiteName} – ${g.blackName}`;gameSelector.append(o);});gameSelectorArea.style.display=loadedGames.length>1?"block":"none";selectGame(0);initAnalysis();if([...analysisPlayer.options].some(o=>o.value===previousPlayer))analysisPlayer.value=previousPlayer;renderAnalysis();if(training)setMode(true);}
+function refreshLibrary(){const selected=librarySelect.value;libraryGames=library.flatMap(m=>m.games.map(g=>({...g,libraryId:m.id})));librarySelect.replaceChildren();for(const m of library){const o=document.createElement("option");o.value=m.id;o.textContent=`${m.games[0].whiteName} – ${m.games[0].blackName} · ${m.games[0].date||"Okänt datum"} · ${m.games.length} parti(er)`;librarySelect.append(o);}if(library.some(m=>m.id===selected))librarySelect.value=selected;libraryDelete.disabled=!library.length||busy;fileName.textContent=`${library.length} matcher · ${libraryGames.length} partier`;if(library.length)showLibraryMatch();else resetInterface();}
+async function initLibrary(){busy=true;fileInput.disabled=true;try{db=await openLibrary();const records=await dbAction("readonly",s=>s.getAll());library=records.filter(m=>m.profileId===profileId).map(m=>({...m,games:parseLibraryFile(m.text)}));refreshLibrary();libraryStatus.textContent=`${library.length} sparade matcher`;}catch(e){libraryStatus.textContent="Biblioteket kunde inte öppnas: "+e.message;}finally{busy=false;fileInput.disabled=!db;libraryDelete.disabled=!library.length;}}
+fileInput.addEventListener("change",async event=>{const files=[...event.target.files];if(!files.length||busy||!db)return;busy=true;fileInput.disabled=true;libraryDelete.disabled=true;let added=0,duplicates=0,failed=[];try{for(const file of files){try{const text=await file.text(),games=parseLibraryFile(text),id=await matchIdentity(games);if(library.some(m=>m.id===id)||await dbAction("readonly",s=>s.get(id))){duplicates++;continue;}const record={id,profileId,name:file.name,text,importedAt:new Date().toISOString()};await dbAction("readwrite",s=>s.add(record));library.push({...record,games});added++;}catch(e){failed.push(file.name+": "+e.message);}libraryStatus.textContent=`Bearbetat ${added+duplicates+failed.length}/${files.length}`;}refreshLibrary();libraryStatus.textContent=`${added} nya · ${duplicates} dubbletter · ${failed.length} fel · ${library.length} sparade matcher`+(failed.length?" | "+failed.join(" | "):"");document.getElementById("libraryPanel").open=true;}finally{busy=false;fileInput.disabled=false;libraryDelete.disabled=!library.length;fileInput.value="";}});
+librarySelect.addEventListener("change",showLibraryMatch);
+libraryDelete.addEventListener("click",async()=>{if(busy||!db)return;const id=librarySelect.value;if(!id||!confirm("Radera vald match från biblioteket? Träningshistoriken behålls."))return;busy=true;fileInput.disabled=true;libraryDelete.disabled=true;try{await dbAction("readwrite",s=>s.delete(id));library=library.filter(m=>m.id!==id);refreshLibrary();libraryStatus.textContent=`${library.length} sparade matcher`;}catch(e){libraryStatus.textContent="Kunde inte radera: "+e.message;}finally{busy=false;fileInput.disabled=false;libraryDelete.disabled=!library.length;}});
 
 gameSelector.addEventListener("change",event=>{
  selectGame(Number(event.target.value));
@@ -961,9 +926,9 @@ document.getElementById('modeAnalysis').addEventListener('click',()=>setMode(fal
 function clearQuiz(){resetAnswer();quizUsed.clear();quizGrid.replaceChildren();quizStatus.textContent="";quizNext.hidden=true;}
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function positionKey(p){return JSON.stringify([...["W","B"].map(c=>Array.from({length:24},(_,i)=>p[c][i+1]||0)),p.bar.W,p.bar.B,p.off.W,p.off.B]);}
-function quizCandidates(){const rows=[];loadedGames.forEach((g,gi)=>g.turns.forEach((t,i)=>{if(!t.analysis||t.type!=="move"||(t.player==="W"?g.whiteName:g.blackName)!==analysisPlayer.value)return;const threshold=Number(document.getElementById("equityFilter").value);if(t.analysis.loss+1e-10<threshold)return;const before=g.positions[i], seen=new Set(),opts=[];for(const a of t.analysis.alternatives){try{const d=decodeMove(t.dice.join("")+a.code);const pos=applyTurn(before,{player:t.player,moves:d.moves});const key=positionKey(pos);if(seen.has(key))continue;seen.add(key);opts.push({pos,a});}catch(e){if(a===t.analysis.alternatives[0])return;}}if(opts.length<4)return;rows.push({key:gi+":"+i,gi,i,t,before,opts:opts.slice(0,4)});}));return rows.sort((a,b)=>b.t.analysis.loss-a.t.analysis.loss);}
+function quizCandidates(){const rows=[];libraryGames.forEach((g,gi)=>g.turns.forEach((t,i)=>{if(!t.analysis||t.type!=="move"||(t.player==="W"?g.whiteName:g.blackName)!==analysisPlayer.value)return;const threshold=Number(document.getElementById("equityFilter").value);if(t.analysis.loss+1e-10<threshold)return;const before=g.positions[i], seen=new Set(),opts=[];for(const a of t.analysis.alternatives){try{const d=decodeMove(t.dice.join("")+a.code);const pos=applyTurn(before,{player:t.player,moves:d.moves});const key=positionKey(pos);if(seen.has(key))continue;seen.add(key);opts.push({pos,a});}catch(e){if(a===t.analysis.alternatives[0])return;}}if(opts.length<4)return;rows.push({key:g.libraryId+":"+g.gameNumber+":"+i,gi,i,t,before,opts:opts.slice(0,4)});}));return rows.sort((a,b)=>b.t.analysis.loss-a.t.analysis.loss);}
 function quizBoard(pos,turn,label){const original=document.getElementById("board"),oldCheckers=checkers.innerHTML,layer=document.getElementById("diceLayer"),oldDice=layer.innerHTML,oldOrientation=document.getElementById("orientationLayer").innerHTML,oldAria=layer.getAttribute("aria-label");let copy;try{renderPosition(pos);renderDice(turn);copy=original.cloneNode(true);}finally{checkers.innerHTML=oldCheckers;layer.innerHTML=oldDice;document.getElementById("orientationLayer").innerHTML=oldOrientation;layer.setAttribute("aria-label",oldAria);}const prefix="quiz"+(++quizSerial)+"-";const ids=new Map();[copy,...copy.querySelectorAll("[id]")].forEach(e=>{if(e.id){ids.set(e.id,prefix+e.id);e.id=prefix+e.id;}});copy.querySelectorAll("*").forEach(e=>{for(const a of [...e.attributes]){let v=a.value;for(const [old,n] of ids)v=v.replaceAll("url(#"+old+")","url(#"+n+")");if(v!==a.value)e.setAttribute(a.name,v);}});copy.querySelectorAll(".checker-orange").forEach(e=>e.style.fill="url(#"+prefix+"orangeMarble)");copy.querySelectorAll(".checker-purple").forEach(e=>e.style.fill="url(#"+prefix+"purpleMarble)");const f=document.createElement("figure"),caption=document.createElement("figcaption");caption.textContent=label;f.append(caption,copy);f.dataset.pips=JSON.stringify(pipCounts(pos));if(label==="Ursprungsposition")drawDirection(copy,turn.player);quizGrid.append(f);updatePips();}
-function createQuiz(){resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=rows.find(r=>!quizUsed.has(r.key));if(!row&&rows.length){quizUsed.clear();row=rows[0];}if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);quizStatus.textContent=`Parti ${row.gi+1} · ${row.t.player==="W"?"Orange":"Lila"} spelar · ${row.t.dice.join("–")} · ${rows.length} möjliga frågor. Välj bästa position.`;quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');f.addEventListener('click',()=>choose(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;quizNext.hidden=true;}
+function createQuiz(){resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=rows.find(r=>!quizUsed.has(r.key));if(!row&&rows.length){quizUsed.clear();row=rows[0];}if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);quizStatus.textContent=`Parti ${libraryGames[row.gi].gameNumber} · ${row.t.player==="W"?"Orange":"Lila"} spelar · ${row.t.dice.join("–")} · ${rows.length} möjliga frågor. Välj bästa position.`;quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');f.addEventListener('click',()=>choose(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;quizNext.hidden=true;}
 document.getElementById("quizStart").addEventListener("click",()=>{clearQuiz();createQuiz();});quizNext.addEventListener("click",createQuiz);function refreshQuiz(){clearQuiz();if(document.body.classList.contains('mode-training'))createQuiz();}analysisPlayer.addEventListener("change",refreshQuiz);document.getElementById("equityFilter").addEventListener("change",refreshQuiz);
 
 
@@ -1023,6 +988,7 @@ function vibrate(pattern){try{return !!navigator.vibrate&&navigator.vibrate(patt
 function playEffects(loss){if(loss<1e-8&&el('effectConfetti').checked){burstConfetti();quizGrid.querySelectorAll('.quiz-choice')[chosen]?.classList.add('celebrate');}if(el('effectVibration').checked){if(loss<1e-8)vibrate(70);else if(loss>=.08)vibrate([70,80,70]);}if(el('effectSound').checked)sound(loss);}
 el('testSound').onclick=async()=>{el('effectStatus').textContent=await sound(0)?'Testar segermelodin.':'Ljud kunde inte spelas.';};el('testWrong').onclick=async()=>{el('effectStatus').textContent=await sound(.1)?'Testar felljudet.':'Ljud kunde inte spelas.';};el('testConfetti').onclick=()=>{el('settings').close();burstConfetti(true);};el('testVibration').onclick=()=>{el('effectStatus').textContent=vibrate([70,80,70])?'Vibrationssignal skickad.':'Vibration stöds inte eller är blockerad.';};
 resetInterface();
+initLibrary();
 
 </script>
 </body>
