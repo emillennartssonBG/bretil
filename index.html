@@ -91,13 +91,13 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 <body>
 <header>
 <h1>BERTIL PRIME</h1>
-<p>Din personliga backgammontränare · Version 4.5.2</p>
+<p>Din personliga backgammontränare · Version 4.6.0</p>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
 <div class="card">
 
-<details class="panel" id="cloudPanel"><summary id="cloudBadge">☁ Molnbibliotek – inte ansluten</summary><form id="cloudLogin"><input id="cloudEmail" type="email" placeholder="E-post" required autocomplete="username"><input id="cloudPassword" type="password" placeholder="Lösenord" required autocomplete="current-password"><button>Logga in</button></form><div id="cloudActions" hidden><button id="cloudSync">Synkronisera matcher</button><button id="cloudMigrate">Kopiera lokala matcher till molnet</button><button id="cloudLogout">Logga ut</button></div><p id="cloudStatus" aria-live="polite"></p></details><nav id="modeControls" aria-label="Huvudnavigation"><button id="modeTraining" aria-pressed="true">Träning</button><button id="modeAnalysis" aria-pressed="false">Matchbibliotek</button></nav>
+<details class="panel" id="cloudPanel"><summary id="cloudBadge">☁ Molnbibliotek – inte ansluten</summary><form id="cloudLogin"><input id="cloudEmail" type="email" placeholder="E-post" required autocomplete="username"><input id="cloudPassword" type="password" placeholder="Lösenord" required autocomplete="current-password"><button>Logga in</button></form><div id="cloudActions" hidden><button id="cloudSync">Synkronisera matcher och träningssvar</button><button id="cloudMigrate">Kopiera lokala matcher till molnet</button><button id="cloudLogout">Logga ut</button></div><p id="cloudStatus" aria-live="polite"></p></details><nav id="modeControls" aria-label="Huvudnavigation"><button id="modeTraining" aria-pressed="true">Träning</button><button id="modeAnalysis" aria-pressed="false">Matchbibliotek</button></nav>
 
 <div class="panel" id="importPanel">
 <label class="file-button" for="fileInput">📂 Importera matcher (SGF)</label>
@@ -120,7 +120,7 @@ Ingen match inläst.
 </div>
 
 <div class="panel" id="analysisPanel" hidden><h3>Största equityförluster</h3><label for="analysisPlayer">Spelare: </label><select id="analysisPlayer"></select><p id="analysisSummary"></p><p id="bankSummary" class="small"></p><div id="analysisList"></div><p id="analysisDetail" style="white-space:pre-line"></p></div>
-<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.5.2</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
+<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.6.0</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
 xmlns="http://www.w3.org/2000/svg"
 role="img" aria-label="Backgammonbräde">
 
@@ -175,7 +175,7 @@ Orange = vit spelare i SGF-filen. Lila = svart spelare i SGF-filen.
 
 <p class="small">
 Testversion: matchläsning, positionskontroll och sparad motoranalys.
-Träning: svar, självskattning och facit. Resultat sparas lokalt.
+Träning: svar, självskattning och facit. Resultat sparas lokalt och synkroniseras vid inloggning.
 </p>
 
 </div></div>
@@ -186,7 +186,7 @@ Träning: svar, självskattning och facit. Resultat sparas lokalt.
 "use strict";
 
 /* =====================================
-   BERTIL – VERSION 4.5.2
+   BERTIL – VERSION 4.6.0
    ===================================== */
 
 const NS="http://www.w3.org/2000/svg";
@@ -1014,7 +1014,42 @@ function drawMoveArrows(figure,before,player,moves){
  svg.append(g);updateArrows();
 }
 function questionId(row){return JSON.stringify([positionKey(row.before),row.t.player,row.t.dice,row.t.analysis.alternatives[0].code]);}
-function recordTraining(row,opts,loss){const status=document.getElementById('trainingStorage');try{const key=profileId==='local-default'?storageKey:storageKey+':'+profileId;const saved=readLocal(key,[]);const history=Array.isArray(saved)?saved:[];history.push({questionId:questionId(row),date:new Date().toISOString(),player:analysisPlayer.value,game:row.gi+1,turn:row.i,selectedMove:opts[chosen].a.code,bestMove:row.t.analysis.alternatives[0].code,originalLoss:row.t.analysis.loss,loss,confidence:confidence.find(r=>r.checked).value});localStorage.setItem(key,JSON.stringify(history));status.textContent='Sparat lokalt · '+history.length+' träningssvar';}catch(e){status.textContent='Svaret kunde inte sparas lokalt. Träningen kan fortsätta.';}}
+function recordTraining(row,opts,loss){
+ const status=el('trainingStorage'), g=libraryGames[row.gi], user=cloudUser;
+ try{
+ const key=profileId==='local-default'?storageKey:storageKey+':'+profileId;
+ const saved=readLocal(key,[]), history=Array.isArray(saved)?saved:[];
+ const selected=opts[chosen].a, best=row.t.analysis.alternatives[0];
+ const features=p=>{const side=row.t.player,opp=side==='W'?'B':'W';return {pips:pipCounts(p),ownBlots:Object.values(p[side]).filter(n=>n===1).length,ownMadePoints:Object.values(p[side]).filter(n=>n>=2).length,opponentBar:p.bar[opp],ownBar:p.bar[side],ownOff:p.off[side]};};
+ history.push({id:crypto.randomUUID(),questionId:questionId(row),date:new Date().toISOString(),player:analysisPlayer.value,game:row.gi+1,turn:row.i,selectedMove:selected.code,bestMove:best.code,originalLoss:row.t.analysis.loss,loss,confidence:confidence.find(r=>r.checked).value,matchKey:g.libraryId.split(':').pop(),gameNumber:g.gameNumber,matchDate:g.date,side:row.t.player,dice:row.t.dice,position:row.before,playedMove:row.t.encoded,selectedEquity:selected.equity,bestEquity:best.equity,equityType:'unverified GNU SGF equity',matchContext:null,alternatives:opts.map(o=>({code:o.a.code,equity:o.a.equity,probs:o.a.probs,features:features(o.pos)})),beforeFeatures:features(row.before),schemaVersion:2});
+ localStorage.setItem(key,JSON.stringify(history));status.textContent='Sparat lokalt · '+history.length+' träningssvar';
+ if(user)void syncTraining(user);
+ }catch(e){status.textContent='Svaret kunde inte sparas lokalt: '+e.message;}
+}
+let trainingQueue=Promise.resolve();
+async function legacyTrainingId(userId,record,index){const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([userId,record,index]))));const h=Array.from(bytes.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-8'+h.slice(17,20)+'-'+h.slice(20,32);}
+function syncTraining(user){
+ const run=async()=>{
+ if(cloudUser?.id!==user.id)return;
+ const key=storageKey+':cloud-'+user.id, status=el('trainingStorage');
+ try{
+ const history=readLocal(key,[]);if(!Array.isArray(history))throw Error('Ogiltig lokal historik');
+ let count=0;
+ for(let i=0;i<history.length;i++){
+ if(cloudUser?.id!==user.id)return;
+ const r=history[i],id=r.id||await legacyTrainingId(user.id,r,i);
+ const {error}=await cloud.from('training_history').upsert({id,user_id:user.id,question_id:r.questionId,player_name:r.player,answered_at:r.date,equity_loss:r.loss,confidence:r.confidence,data:r,schema_version:r.schemaVersion||1},{onConflict:'id',ignoreDuplicates:true});
+ if(error)throw Error(error.message);count++;
+ }
+ let offset=0,remote=[];
+ while(true){if(cloudUser?.id!==user.id)return;const {data,error}=await cloud.from('training_history').select('id,data').eq('user_id',user.id).order('id').range(offset,offset+199);if(error)throw Error(error.message);remote.push(...data);if(data.length<200)break;offset+=200;}
+ if(cloudUser?.id!==user.id)return;
+ // Keep the original local history intact; cloud mirror is separate from the upload source.
+ localStorage.setItem(key+':cloud-mirror',JSON.stringify(remote));
+ status.textContent='Molnsynk klar · '+remote.length+' träningssvar i molnet';
+ }catch(e){if(cloudUser?.id===user.id)status.textContent='Träningssynk misslyckades · lokala svar behålls · '+e.message;}
+ };trainingQueue=trainingQueue.then(run,run);return trainingQueue;
+}
 function burstConfetti(test=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;const colors=['#d5a44f','#e89a61','#a78bd2','#39734e'];for(let i=0;i<110;i++){const e=document.createElement('i');e.className='confetti';const side=i%2;e.style.left=(side?innerWidth*.85:innerWidth*.15)+'px';e.style.top=innerHeight*.8+'px';e.style.background=colors[i%4];e.style.setProperty('--dx',((side?-1:1)*(40+Math.random()*innerWidth*.55))+'px');e.style.setProperty('--dy',(-80-Math.random()*innerHeight*.65)+'px');e.style.setProperty('--rot',(Math.random()*1400-700)+'deg');e.style.animationDelay=(Math.random()*.25)+'s';document.body.append(e);setTimeout(()=>e.remove(),3200);}return true;}
 async function sound(loss){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;let ctx;try{ctx=new AC();await ctx.resume();const notes=loss<1e-8?[523.25,659.25,783.99,1046.5]:loss<.02?[440,523.25]:[330,261.63];const volume=Number(el('volume').value)/100;notes.forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.16;osc.type='triangle';osc.frequency.value=hz;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.42*volume,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.32);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.34);});setTimeout(()=>ctx.close().catch(()=>{}),1200);return true;}catch(e){if(ctx)ctx.close().catch(()=>{});return false;}}
 function vibrate(pattern){try{return !!navigator.vibrate&&navigator.vibrate(pattern);}catch(e){return false;}}
@@ -1051,9 +1086,9 @@ function cloudUI(){cloudLogin.hidden=!!cloudUser;cloudActions.hidden=!cloudUser;
 async function cloudUpload(record){const key=record.id.split(':').pop();const {error}=await cloud.from('matches').upsert({user_id:cloudUser.id,match_key:key,filename:record.name,sgf_content:record.text,imported_at:record.importedAt},{onConflict:'user_id,match_key',ignoreDuplicates:true});if(error)throw Error(error.message);}
 async function cloudPull(){let offset=0, rows=[];while(true){const {data,error}=await cloud.from('matches').select('match_key,filename,sgf_content,imported_at').eq('user_id',cloudUser.id).order('match_key').range(offset,offset+49);if(error)throw Error(error.message);rows.push(...data);if(data.length<50)break;offset+=50;}for(const r of rows){const games=parseLibraryFile(r.sgf_content),id=await matchIdentity(games);if(id.split(':').pop()!==r.match_key)throw Error('Matchens kontrollsumma stämmer inte');await dbAction('readwrite',s=>s.put({id,profileId,name:r.filename,text:r.sgf_content,importedAt:r.imported_at}));}const records=await dbAction('readonly',s=>s.getAll());library=records.filter(m=>m.profileId===profileId).map(m=>({...m,games:parseLibraryFile(m.text)}));refreshLibrary();cloudMessage(rows.length+' matcher i molnet. '+library.length+' tillgängliga på enheten.');}
 async function cloudTask(fn){if(busy||!db)return;busy=true;fileInput.disabled=true;libraryDelete.disabled=true;for(const b of document.querySelectorAll('#cloudPanel button'))b.disabled=true;try{await fn();}catch(e){cloudMessage('Molnfel: '+e.message);}finally{busy=false;fileInput.disabled=!db;libraryDelete.disabled=!library.length||!!cloudUser;for(const b of document.querySelectorAll('#cloudPanel button'))b.disabled=false;}}
-async function switchCloud(user){cloudUser=user;profileId=user?'cloud-'+user.id:'local-default';library=[];refreshLibrary();cloudUI();const records=await dbAction('readonly',s=>s.getAll());library=records.filter(m=>m.profileId===profileId).map(m=>({...m,games:parseLibraryFile(m.text)}));refreshLibrary();if(user)await cloudPull();else cloudMessage('Lokalt bibliotek.');}
+async function switchCloud(user){cloudUser=user;profileId=user?'cloud-'+user.id:'local-default';library=[];refreshLibrary();cloudUI();const records=await dbAction('readonly',s=>s.getAll());library=records.filter(m=>m.profileId===profileId).map(m=>({...m,games:parseLibraryFile(m.text)}));refreshLibrary();el('trainingStorage').textContent='';if(user){await cloudPull();await syncTraining(user);}else cloudMessage('Lokalt bibliotek.');}
 cloudLogin.addEventListener('submit',e=>{e.preventDefault();cloudTask(async()=>{if(!cloud)throw Error('Molntjänsten kunde inte laddas');const password=document.getElementById('cloudPassword');const {data,error}=await cloud.auth.signInWithPassword({email:document.getElementById('cloudEmail').value.trim(),password:password.value});password.value='';if(error)throw Error(error.message);await switchCloud(data.user);});});
-document.getElementById('cloudSync').onclick=()=>cloudTask(cloudPull);
+document.getElementById('cloudSync').onclick=()=>cloudTask(async()=>{await cloudPull();if(cloudUser)await syncTraining(cloudUser);});
 document.getElementById('cloudMigrate').onclick=()=>cloudTask(async()=>{if(!confirm('Kopiera denna enhets lokala matcher till ditt inloggade konto? Originalen behålls.'))return;const records=(await dbAction('readonly',s=>s.getAll())).filter(m=>m.profileId==='local-default');let n=0;for(const r of records){await cloudUpload(r);cloudMessage('Kopierar '+(++n)+' av '+records.length);}await cloudPull();});
 document.getElementById('cloudLogout').onclick=()=>cloudTask(async()=>{const {error}=await cloud.auth.signOut();if(error)throw Error(error.message);await switchCloud(null);});
 (async()=>{await initLibrary();if(cloud)await cloudTask(async()=>{const {data,error}=await cloud.auth.getSession();if(error)throw Error(error.message);if(data.session)await switchCloud(data.session.user);});else cloudMessage('Molntjänsten kunde inte laddas. Lokalt bibliotek fungerar fortfarande.');})();
