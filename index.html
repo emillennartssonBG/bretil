@@ -84,6 +84,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 #boardZoom{position:fixed;inset:0;margin:auto;width:min(760px,96vw);max-width:96vw;max-height:94vh;overflow:auto;padding:12px;border:2px solid #c9a56a;border-radius:14px;background:#f1ead9;color:#244333;box-shadow:0 8px 30px #30271955}
 #boardZoom::backdrop{background:#203f3270}#boardZoom figure,#hoverZoom figure{margin:0}#boardZoom figcaption,#hoverZoom figcaption{font-weight:bold;padding:5px;border-radius:7px}#boardZoom .board-result,#hoverZoom .board-result{font-size:14px}#boardZoomClose{margin:4px;padding:8px 16px}#hoverZoom{position:fixed;z-index:90;pointer-events:none;background:#f1ead9;border:1px solid #c9a56a;border-radius:10px;padding:8px;box-shadow:0 5px 16px #30271944}#hoverZoom svg,#boardZoom svg{width:100%;height:auto}#zoomHint{font-size:12px;opacity:.8;margin:5px auto}
 @media(max-width:600px){#boardZoom{padding:6px}}
+.match-context{margin:8px auto;padding:8px;border:1px solid #c9a56a;border-radius:8px;font-size:clamp(12px,1.5vw,16px);font-weight:600;background:#f1ead9}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -91,7 +92,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 <body>
 <header>
 <h1>BERTIL PRIME</h1>
-<p>Din personliga backgammontränare · Version 4.6.0</p>
+<p>Din personliga backgammontränare · Version 4.7.0</p>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -120,7 +121,7 @@ Ingen match inläst.
 </div>
 
 <div class="panel" id="analysisPanel" hidden><h3>Största equityförluster</h3><label for="analysisPlayer">Spelare: </label><select id="analysisPlayer"></select><p id="analysisSummary"></p><p id="bankSummary" class="small"></p><div id="analysisList"></div><p id="analysisDetail" style="white-space:pre-line"></p></div>
-<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.6.0</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
+<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.7.0</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
 xmlns="http://www.w3.org/2000/svg"
 role="img" aria-label="Backgammonbräde">
 
@@ -186,7 +187,7 @@ Träning: svar, självskattning och facit. Resultat sparas lokalt och synkronise
 "use strict";
 
 /* =====================================
-   BERTIL – VERSION 4.6.0
+   BERTIL – VERSION 4.7.0
    ===================================== */
 
 const NS="http://www.w3.org/2000/svg";
@@ -603,6 +604,26 @@ function renderAnalysis(){
 analysisPlayer.addEventListener("change",renderAnalysis);
 document.getElementById("equityFilter").addEventListener("change",renderAnalysis);
 
+function readMatchContext(header){
+ const m=header.match(/(?:^|\])MI((?:\[[^\]]*\])+)/);
+ const fields=Object.fromEntries(Array.from((m?.[1]||'').matchAll(/\[([^:\]]+):([0-9]+)\]/g),x=>[x[1],Number(x[2])]));
+ const length=fields.length??null, whiteScore=fields.ws??null, blackScore=fields.bs??null;
+ const rules=readProperty(header,'RU').split(':');
+ let crawford='unknown';
+ if(length===0)crawford='not-applicable';
+ else if(length>0&&whiteScore!==null&&blackScore!==null){
+ if(rules.includes('CrawfordGame'))crawford='crawford';
+ else if(rules.includes('Crawford'))crawford=Math.max(whiteScore,blackScore)===length-1?'post-crawford':'pre-crawford';
+ }
+ return {length,whiteScore,blackScore,crawford};
+}
+function contextLabel(c,side){
+ const own=side==='W'?c.whiteScore:c.blackScore, opp=side==='W'?c.blackScore:c.whiteScore;
+ const phase={'unknown':'Okänd','not-applicable':'Ej tillämplig','crawford':'Crawford','post-crawford':'Efter Crawford','pre-crawford':'Före Crawford'};
+ const owner=c.cubeOwner===null?'Okänd':c.cubeOwner==='center'?'Centrerad':c.cubeOwner===side?'Du':'Motståndaren';
+ return `${c.length===0?'Pengaspel':c.length===null?'Matchlängd okänd':c.length+' poäng'} · Du ${own??'?'} – ${opp??'?'} Motståndaren · Kub ${c.cubeValue??'?'} (${owner}) · ${phase[c.crawford]}`;
+}
+
 function parseGame(text,gameNumber){
 
  const headerEnd=text.search(/;[WB]\[/);
@@ -610,6 +631,7 @@ function parseGame(text,gameNumber){
   ?text.slice(0,headerEnd)
   :text;
 
+ const matchContext=readMatchContext(header);
  const whiteName=readProperty(header,"PW")||"Vit";
  const blackName=readProperty(header,"PB")||"Svart";
  const date=readProperty(header,"DT");
@@ -662,9 +684,22 @@ function parseGame(text,gameNumber){
  const turns=[];
  let current=startingPosition();
  let error=parseError;
+ let cubeValue=1,cubeOwner="center",pending=null;
 
  for(let i=0;i<rawTurns.length;i++){
   const turn=rawTurns[i];
+   turn.matchContext={...matchContext,cubeValue:pending?null:cubeValue,cubeOwner:pending?null:cubeOwner};
+   if(turn.type==='event'){
+     if(turn.event==='double'){
+       if(pending||cubeValue===null||matchContext.crawford==='crawford'||(cubeOwner!=='center'&&cubeOwner!==turn.player)){cubeValue=null;cubeOwner=null;pending=null;}
+       else pending=turn.player;
+     }else if(turn.event==='take'){
+       if(pending&&pending!==turn.player&&cubeValue!==null){cubeValue*=2;cubeOwner=turn.player;}
+       else {cubeValue=null;cubeOwner=null;}
+       pending=null;
+     }else if(turn.event==='drop'){pending=null;}
+   }else if(pending){cubeValue=null;cubeOwner=null;pending=null;}
+
 
   try{
    if(turn.type==="move"){
@@ -961,7 +996,7 @@ function pickTrainingRow(rows){
  diagPick.repeat=quizUsed.has(picked.key);return picked;
 }
 function quizBoard(pos,turn,label){const original=document.getElementById("board"),oldCheckers=checkers.innerHTML,layer=document.getElementById("diceLayer"),oldDice=layer.innerHTML,oldOrientation=document.getElementById("orientationLayer").innerHTML,oldAria=layer.getAttribute("aria-label");let copy;try{renderPosition(pos);renderDice(turn);copy=original.cloneNode(true);}finally{checkers.innerHTML=oldCheckers;layer.innerHTML=oldDice;document.getElementById("orientationLayer").innerHTML=oldOrientation;layer.setAttribute("aria-label",oldAria);}const prefix="quiz"+(++quizSerial)+"-";const ids=new Map();[copy,...copy.querySelectorAll("[id]")].forEach(e=>{if(e.id){ids.set(e.id,prefix+e.id);e.id=prefix+e.id;}});copy.querySelectorAll("*").forEach(e=>{for(const a of [...e.attributes]){let v=a.value;for(const [old,n] of ids)v=v.replaceAll("url(#"+old+")","url(#"+n+")");if(v!==a.value)e.setAttribute(a.name,v);}});copy.querySelectorAll(".checker-orange").forEach(e=>e.style.fill="url(#"+prefix+"orangeMarble)");copy.querySelectorAll(".checker-purple").forEach(e=>e.style.fill="url(#"+prefix+"purpleMarble)");const f=document.createElement("figure"),caption=document.createElement("figcaption");caption.textContent=label;f.append(caption,copy);f.dataset.pips=JSON.stringify(pipCounts(pos));if(label==="Ursprungsposition")drawDirection(copy,turn.player);quizGrid.append(f);updatePips();}
-function createQuiz(){resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=pickTrainingRow(rows);if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);saveSeenQuestions();quizStatus.replaceChildren();const badge=document.createElement('span');badge.className='player-badge '+(row.t.player==='W'?'orange':'purple');badge.textContent='Du spelar '+(row.t.player==='W'?'orange':'lila');quizStatus.append(badge,document.createElement('br'),document.createTextNode('Välj bästa draget · '+rows.filter(r=>quizUsed.has(r.key)).length+'/'+rows.length+' visade i omgången'));quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');bindBoardZoom(f,i);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;quizNext.hidden=true;const hint=document.getElementById("zoomHint");hint.hidden=false;logDiagnostic(row,rows);hint.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"Håll muspekaren över eller dubbelklicka för att förstora.":"Dubbeltryck för att förstora ett alternativ.";}
+function createQuiz(){resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=pickTrainingRow(rows);if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);saveSeenQuestions();quizStatus.replaceChildren();const badge=document.createElement('span');badge.className='player-badge '+(row.t.player==='W'?'orange':'purple');badge.textContent='Du spelar '+(row.t.player==='W'?'orange':'lila');quizStatus.append(badge,document.createElement('br'),document.createTextNode('Välj bästa draget · '+rows.filter(r=>quizUsed.has(r.key)).length+'/'+rows.length+' visade i omgången'));const context=document.createElement('div');context.className='match-context';context.textContent=contextLabel(row.t.matchContext,row.t.player);quizStatus.append(context);quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');bindBoardZoom(f,i);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;quizNext.hidden=true;const hint=document.getElementById("zoomHint");hint.hidden=false;logDiagnostic(row,rows);hint.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"Håll muspekaren över eller dubbelklicka för att förstora.":"Dubbeltryck för att förstora ett alternativ.";}
 document.getElementById("quizStart").addEventListener("click",()=>{clearQuiz();createQuiz();});quizNext.addEventListener("click",createQuiz);function refreshQuiz(){clearQuiz();if(document.body.classList.contains('mode-training'))createQuiz();}analysisPlayer.addEventListener("change",refreshQuiz);document.getElementById("equityFilter").addEventListener("change",refreshQuiz);
 
 
@@ -1021,7 +1056,7 @@ function recordTraining(row,opts,loss){
  const saved=readLocal(key,[]), history=Array.isArray(saved)?saved:[];
  const selected=opts[chosen].a, best=row.t.analysis.alternatives[0];
  const features=p=>{const side=row.t.player,opp=side==='W'?'B':'W';return {pips:pipCounts(p),ownBlots:Object.values(p[side]).filter(n=>n===1).length,ownMadePoints:Object.values(p[side]).filter(n=>n>=2).length,opponentBar:p.bar[opp],ownBar:p.bar[side],ownOff:p.off[side]};};
- history.push({id:crypto.randomUUID(),questionId:questionId(row),date:new Date().toISOString(),player:analysisPlayer.value,game:row.gi+1,turn:row.i,selectedMove:selected.code,bestMove:best.code,originalLoss:row.t.analysis.loss,loss,confidence:confidence.find(r=>r.checked).value,matchKey:g.libraryId.split(':').pop(),gameNumber:g.gameNumber,matchDate:g.date,side:row.t.player,dice:row.t.dice,position:row.before,playedMove:row.t.encoded,selectedEquity:selected.equity,bestEquity:best.equity,equityType:'unverified GNU SGF equity',matchContext:null,alternatives:opts.map(o=>({code:o.a.code,equity:o.a.equity,probs:o.a.probs,features:features(o.pos)})),beforeFeatures:features(row.before),schemaVersion:2});
+ history.push({id:crypto.randomUUID(),questionId:questionId(row),date:new Date().toISOString(),player:analysisPlayer.value,game:row.gi+1,turn:row.i,selectedMove:selected.code,bestMove:best.code,originalLoss:row.t.analysis.loss,loss,confidence:confidence.find(r=>r.checked).value,matchKey:g.libraryId.split(':').pop(),gameNumber:g.gameNumber,matchDate:g.date,side:row.t.player,dice:row.t.dice,position:row.before,playedMove:row.t.encoded,selectedEquity:selected.equity,bestEquity:best.equity,equityType:'unverified GNU SGF equity',matchContext:row.t.matchContext,alternatives:opts.map(o=>({code:o.a.code,equity:o.a.equity,probs:o.a.probs,features:features(o.pos)})),beforeFeatures:features(row.before),schemaVersion:2});
  localStorage.setItem(key,JSON.stringify(history));status.textContent='Sparat lokalt · '+history.length+' träningssvar';
  if(user)void syncTraining(user);
  }catch(e){status.textContent='Svaret kunde inte sparas lokalt: '+e.message;}
