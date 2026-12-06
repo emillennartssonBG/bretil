@@ -92,7 +92,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}button,select,
 <body>
 <header>
 <h1>BERTIL PRIME</h1>
-<p>Din personliga backgammontränare · Version 4.7.1</p>
+<p>Din personliga backgammontränare · Version 4.7.2</p>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -121,7 +121,7 @@ Ingen match inläst.
 </div>
 
 <div class="panel" id="analysisPanel" hidden><h3>Största equityförluster</h3><label for="analysisPlayer">Spelare: </label><select id="analysisPlayer"></select><p id="analysisSummary"></p><p id="bankSummary" class="small"></p><div id="analysisList"></div><p id="analysisDetail" style="white-space:pre-line"></p></div>
-<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.7.1</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><svg id="board" viewBox="0 0 1260 1000"
+<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.7.2</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><div id="replayContext" class="panel" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1260 1000"
 xmlns="http://www.w3.org/2000/svg"
 role="img" aria-label="Backgammonbräde">
 
@@ -187,7 +187,7 @@ Träning: svar, självskattning och facit. Resultat sparas lokalt och synkronise
 "use strict";
 
 /* =====================================
-   BERTIL – VERSION 4.7.1
+   BERTIL – VERSION 4.7.2
    ===================================== */
 
 const NS="http://www.w3.org/2000/svg";
@@ -598,6 +598,7 @@ function renderAnalysis(){
  analysisDetail.textContent=`Position före draget · ${r.t.dice.join("–")}\nSpelat: ${describe(a.alternatives[a.played].code)}\nMotorval: ${describe(a.alternatives[0].code)}\n`+a.alternatives.map((v,j)=>`${j===a.played?"Spelat · ":""}${describe(v.code)}: ${v.equity.toFixed(4)}`).join("\n");
  moveInfo.textContent=`Före valt drag · kast ${r.t.dice.join("–")}`;
  renderDice(r.t);
+ updateReplayContext(r.t);
  });analysisList.append(b);
  }
 }
@@ -816,6 +817,20 @@ function renderDice(turn){
  });
 }
 
+function updateReplayContext(turn){
+ const box=document.getElementById("replayContext");
+ box.hidden=!turn?.matchContext;
+ box.textContent="";
+ if(box.hidden)return;
+ const c=turn.matchContext;
+ const player=turn.player==="W"?currentGame.whiteName:currentGame.blackName;
+ const owner=c.cubeOwner==="W"?currentGame.whiteName:c.cubeOwner==="B"?currentGame.blackName:c.cubeOwner==="center"?"Centrerad":"Okänd";
+ const phase={unknown:"Okänd", "not-applicable":"Ej tillämplig", crawford:"Crawford", "post-crawford":"Efter Crawford", "pre-crawford":"Före Crawford"};
+ const match=c.length===0?"Pengaspel":c.length===null?"Matchlängd okänd":c.length+" poäng";
+ const cube=c.cubeActive?`${c.cubeValue??"?"} (${owner})`:"Inaktiv";
+ box.textContent=`${match} · ${currentGame.whiteName} ${c.whiteScore??"?"} – ${c.blackScore??"?"} ${currentGame.blackName} · Kub ${cube} · ${phase[c.crawford]} · Nästa spelare: ${player}`;
+}
+
 function showPosition(index){
 
  if(!currentGame)return;
@@ -825,6 +840,7 @@ function showPosition(index){
  }
 
  currentIndex=index;
+ updateReplayContext(currentGame.turns[index]);
 
  renderPosition(currentGame.positions[index]);updateReplayPips(currentGame.positions[index]);
  renderDice(index>0?currentGame.turns[index-1]:null);
@@ -900,6 +916,7 @@ function resetInterface(){
 
  loadedGames=[];
  currentGame=null;
+ updateReplayContext(null);
  currentIndex=0;
 
  gameSelectorArea.style.display="none";
