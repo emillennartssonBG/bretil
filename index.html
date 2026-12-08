@@ -151,7 +151,7 @@ body.mode-training #cloudPanel summary{color:#c1c5ae}
 <body>
 <header>
 <h1><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg><span>BERTIL PRIME</span><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg></h1>
-<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.9.2 – Etapp 2</span>
+<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.9.3 – Etapp 2</span>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -2355,28 +2355,43 @@ function practicePaint(){
  const {E,spec,fixed}=interactiveEngine, pos=fixed(q.pos),old=quizGrid.firstElementChild;
  quizBoard(pos,{...q.t,dice:q.order},'Interaktivt huvudbräde');const f=quizGrid.lastElementChild;old.replaceWith(f);updatePips();
  const svg=f.querySelector('svg'),ms=E.nextMoves(spec,q.pos,q.side,q.need),loc=n=>n===25?'bar':n===0?'off':q.t.player==='W'?n:25-n;
- const targets=ms.filter(m=>loc(m.from)===q.selected);
+ const active=q.order.find(d=>q.need.includes(d));
+ const moves=ms.filter(m=>m.die===active);
  const pointShapes=svg.querySelectorAll('polygon.point-orange,polygon.point-purple');
  const pointNums=[...topNumbers,...bottomNumbers];
- function hit(n,x,y,w,h){
-  const legal=targets.some(m=>loc(m.to)===n),source=ms.some(m=>loc(m.from)===n);
-  if(legal&&typeof n==='number'){
-   const shape=pointShapes[pointNums.indexOf(n)];
+ function preview(n){
+  for(const shape of pointShapes){shape.style.filter='';shape.style.stroke='';shape.style.strokeWidth='';}
+  svg.querySelectorAll('.practice-preview').forEach(e=>e.remove());
+  for(const m of moves.filter(m=>loc(m.from)===n)){
+   const dest=loc(m.to),shape=pointShapes[pointNums.indexOf(dest)];
    if(shape){shape.style.filter='brightness(1.42) drop-shadow(0 0 9px #ffe4a0)';shape.style.stroke='#ffe4a0';shape.style.strokeWidth='2';}
-  }else if(legal){svg.append(svgElement('rect',{x,y,width:w,height:h,rx:10,fill:'#ffe4a0','fill-opacity':'.18',stroke:'#ffe4a0','stroke-width':2,'pointer-events':'none'}));}
-  if(q.selected===n){const circles=[...svg.querySelectorAll('circle.checker')].filter(c=>{const cx=+c.getAttribute('cx'),cy=+c.getAttribute('cy');return cx>=x&&cx<=x+w&&cy>=y&&cy<=y+h;});const c=circles.at(-1);if(c){c.style.stroke='#ffe4a0';c.style.strokeWidth='3';c.style.filter='drop-shadow(0 0 7px #ffe4a0)';}}
-  const r=svgElement('rect',{x,y,width:w,height:h,fill:'transparent',style:'cursor:'+(legal||source?'pointer':'default')});r.addEventListener('click',()=>practiceClick(n));svg.append(r);
+   else if(dest==='off'){const r=svgElement('rect',{x:1110,y:q.t.player==='W'?571:75,width:96,height:433,rx:10,fill:'#ffe4a0','fill-opacity':'.18',stroke:'#ffe4a0','stroke-width':2,'pointer-events':'none'});r.classList.add('practice-preview');svg.append(r);}
+  }
+ }
+ function hit(n,x,y,w,h){
+  const source=moves.some(m=>loc(m.from)===n);
+  const r=svgElement('rect',{x,y,width:w,height:h,fill:'transparent',style:'cursor:'+(source?'pointer':'default')});
+  r.addEventListener('pointerenter',()=>preview(n));r.addEventListener('pointerleave',()=>preview(null));
+  r.addEventListener('click',()=>practiceClick(n));svg.append(r);
  }
  for(let n=1;n<=24;n++){const a=getPointPosition(n);hit(n,a.x-radius,a.isTop?topY:topY+boardDepth/2,pointWidth,boardDepth/2);}
  hit('bar',530,q.t.player==='W'?topY:topY+boardDepth/2,pointWidth,boardDepth/2);
  hit('off',1110,q.t.player==='W'?571:75,96,433);
  const diceLayer=svg.querySelector('[id$="-diceLayer"]');
- if(diceLayer){const nodes=[...diceLayer.children];const remaining=[...q.need];let index=-1,opacity=1;for(const node of nodes){if(node.tagName.toLowerCase()==='rect'){index++;const die=q.order[index];const count=remaining.filter(v=>v===die).length;const double=q.order[0]===q.order[1];const available=double?Math.min(2,Math.max(0,count)):Math.min(1,count);opacity=available===0?.28:available===1&&double?.65:1;for(let j=0;j<available;j++)remaining.splice(remaining.indexOf(die),1);}node.setAttribute('opacity',opacity);}}
+ if(diceLayer){
+  const remaining=[...q.need],nodes=[...diceLayer.children],groups=[];
+  for(const node of nodes){if(node.tagName.toLowerCase()==='rect')groups.push([]);groups.at(-1)?.push(node);}
+  groups.forEach((group,i)=>{const die=q.order[i],double=q.order[0]===q.order[1],available=Math.min(double?2:1,remaining.filter(v=>v===die).length);
+   for(let j=0;j<available;j++)remaining.splice(remaining.indexOf(die),1);
+   if(!available)group.forEach(node=>node.setAttribute('opacity','.28'));
+   else if(double&&available===1){const rect=group[0],x=+rect.getAttribute('x'),y=+rect.getAttribute('y');const clip=svgElement('clipPath',{id:'practice-die-half-'+i});clip.append(svgElement('rect',{x:x+37,y,width:37,height:74}));diceLayer.append(clip);group.forEach(node=>{const copy=node.cloneNode(true);node.setAttribute('opacity','.28');copy.setAttribute('clip-path','url(#practice-die-half-'+i+')');diceLayer.append(copy);});}
+  });
+ }
  const center=q.t.player==='W'?287:853;const diceHit=svgElement('rect',{x:center-84,y:topY+boardDepth/2-37,width:168,height:74,fill:'transparent',style:'cursor:pointer'});diceHit.addEventListener('click',()=>{q.order.reverse();practicePaint();});svg.append(diceHit);
- document.getElementById('practiceStatus').textContent=q.need.length?'Tärningar kvar: '+q.need.join(' · ')+' · Klicka på en bricka och sedan destinationen.':'Draget färdigt – du kan ångra eller återställa.';
+ document.getElementById('practiceStatus').textContent=q.need.length?'Tärningar kvar: '+q.need.join(' · ')+' · Klicka på en bricka för att spela aktiv tärning ('+active+').':'Draget färdigt – du kan ångra eller återställa.';
  document.getElementById('practiceUndo').disabled=!q.stack.length;
 }
-function practiceClick(n){const q=practice,{E,M,spec}=interactiveEngine,loc=v=>v===25?'bar':v===0?'off':q.t.player==='W'?v:25-v;const ms=E.nextMoves(spec,q.pos,q.side,q.need);const m=ms.filter(m=>loc(m.from)===q.selected&&loc(m.to)===n).sort((a,b)=>q.order.indexOf(a.die)-q.order.indexOf(b.die))[0];if(m){q.stack.push({pos:q.pos,need:[...q.need],order:[...q.order]});q.pos=M.applyMove(spec,q.pos,q.side,m);q.need.splice(q.need.indexOf(m.die),1);q.selected=null;}else q.selected=ms.some(m=>loc(m.from)===n)?n:null;practicePaint();}
+function practiceClick(n){const q=practice,{E,M,spec}=interactiveEngine,loc=v=>v===25?'bar':v===0?'off':q.t.player==='W'?v:25-v;const active=q.order.find(d=>q.need.includes(d));const m=E.nextMoves(spec,q.pos,q.side,q.need).find(m=>loc(m.from)===n&&m.die===active);if(!m)return;q.stack.push({pos:q.pos,need:[...q.need],order:[...q.order]});q.pos=M.applyMove(spec,q.pos,q.side,m);q.need.splice(q.need.indexOf(m.die),1);q.selected=null;practicePaint();}
 document.getElementById('practiceUndo').onclick=()=>{if(!practice?.stack.length)return;Object.assign(practice,practice.stack.pop(),{selected:null});practicePaint();};
 document.getElementById('practiceReset').onclick=practiceStart;
 document.getElementById('practiceClassic').onclick=()=>{if(!activeQuiz)return;const old=quizGrid.firstElementChild;quizBoard(activeQuiz.row.before,activeQuiz.row.t,'Ursprungsposition');old.replaceWith(quizGrid.lastElementChild);practice=null;practiceBox.hidden=true;answerBox.hidden=false;updatePips();};
