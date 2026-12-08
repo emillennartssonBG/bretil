@@ -151,7 +151,7 @@ body.mode-training #cloudPanel summary{color:#c1c5ae}
 <body>
 <header>
 <h1><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg><span>BERTIL PRIME</span><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg></h1>
-<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.8.4 – Etapp 1</span>
+<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.9.0 – Etapp 2</span>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -180,7 +180,7 @@ Ingen match inläst.
 </div>
 
 <div class="panel" id="analysisPanel" hidden><h3>Största equityförluster</h3><label for="analysisPlayer">Spelare: </label><select id="analysisPlayer"></select><p id="analysisSummary"></p><p id="bankSummary" class="small"></p><div id="analysisList"></div><p id="analysisDetail" style="white-space:pre-line"></p></div>
-<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – test 4.7.3</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><button id="showOptions" type="button" hidden>Visa svarsalternativ</button><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><div id="replayContext" class="panel" aria-live="polite" hidden></div><svg id="board" viewBox="-111 0 1363 1081"
+<section id="quizPanel" class="panel" hidden><h3>Träningsfråga – interaktivt test</h3><button id="quizStart">Skapa träningsfråga</button><button id="quizNext" hidden>Nästa fråga</button><p id="quizStatus"></p><p id="trainingStorage" class="small" aria-live="polite"></p><div id="quizGrid"></div><div id="practiceBox" hidden><p id="practiceStatus" aria-live="polite"></p><button id="practiceUndo" type="button">Ångra</button> <button id="practiceReset" type="button">Återställ</button> <button id="practiceClassic" type="button">Traditionellt quiz</button><p class="small">Etapp 2: test av drag. Equity och historik för egna drag kopplas in i etapp 3.</p></div><button id="showOptions" type="button" hidden>Visa svarsalternativ</button><p id="zoomHint" hidden></p><div id="quizResponse"><div id="quizAnswer" hidden><p id="quizSelection">Välj A–D genom att klicka på ett bräde.</p><fieldset style="border:0"><legend>Tror du att detta är bästa draget?</legend><label><input type="radio" name="confidence" value="Ja"> Ja</label> &nbsp; <label><input type="radio" name="confidence" value="Vet inte"> Vet inte</label> &nbsp; <label><input type="radio" name="confidence" value="Nej"> Nej</label></fieldset><button id="quizConfirm" disabled>Bekräfta svar</button></div><div id="quizFeedback" hidden aria-live="polite"></div></div></section><div id="replayArea"><div id="replayContext" class="panel" aria-live="polite" hidden></div><svg id="board" viewBox="-111 0 1363 1081"
 xmlns="http://www.w3.org/2000/svg"
 role="img" aria-label="Backgammonbräde">
 
@@ -1057,9 +1057,9 @@ const quizGrid=document.getElementById("quizGrid"),quizStatus=document.getElemen
 let quizUsed=new Set(),quizSerial=0,activeQuiz=null,chosen=-1,answered=false;
 const answerBox=document.getElementById("quizAnswer"),feedback=document.getElementById("quizFeedback"),confirmButton=document.getElementById("quizConfirm"),selection=document.getElementById("quizSelection"),confidence=[...document.querySelectorAll('input[name="confidence"]')];
 function setMode(training){document.body.classList.toggle("mode-training",training);document.body.classList.toggle("mode-analysis",!training);document.getElementById("modeAnalysis").setAttribute("aria-pressed",String(!training));document.getElementById("modeTraining").setAttribute("aria-pressed",String(training));if(training&&!activeQuiz&&libraryGames.length&&analysisPlayer.value)createQuiz();}
-function resetAnswer(){closeBoardZoom();document.getElementById("zoomHint").hidden=true;activeQuiz=null;chosen=-1;answered=false;answerBox.hidden=true;feedback.hidden=true;feedback.replaceChildren();confidence.forEach(r=>{r.checked=false;r.disabled=false;});confirmButton.disabled=true;selection.textContent="Välj A–D genom att klicka på ett bräde.";}
+function resetAnswer(){practice=null;practiceBox.hidden=true;closeBoardZoom();document.getElementById("zoomHint").hidden=true;activeQuiz=null;chosen=-1;answered=false;answerBox.hidden=true;feedback.hidden=true;feedback.replaceChildren();confidence.forEach(r=>{r.checked=false;r.disabled=false;});confirmButton.disabled=true;selection.textContent="Välj A–D genom att klicka på ett bräde.";}
 function updateConfirm(){confirmButton.disabled=answered||chosen<0||!confidence.some(r=>r.checked);}
-function choose(i){if(answered)return;chosen=i;[...quizGrid.querySelectorAll('.quiz-choice')].forEach((f,j)=>{f.classList.toggle('selected',j===i);f.setAttribute('aria-pressed',String(j===i));});selection.textContent='Valt alternativ: '+ 'ABCD'[i];updateConfirm();}
+function choose(i){if(answered||practice)return;chosen=i;[...quizGrid.querySelectorAll('.quiz-choice')].forEach((f,j)=>{f.classList.toggle('selected',j===i);f.setAttribute('aria-pressed',String(j===i));});selection.textContent='Valt alternativ: '+ 'ABCD'[i];updateConfirm();}
 confidence.forEach(r=>r.addEventListener('change',updateConfirm));
 confirmButton.addEventListener('click',()=>{if(!activeQuiz||confirmButton.disabled)return;answered=true;const {row,opts}=activeQuiz,best=row.t.analysis.alternatives[0].equity,loss=Math.max(0,best-opts[chosen].a.equity);const title=document.createElement('h3');title.textContent=loss<1e-8?'Rätt svar enligt GNU!':'Ditt val: '+ 'ABCD'[chosen]+' · Equityförlust '+loss.toFixed(4);const note=document.createElement('p');note.textContent='Din självskattning: '+confidence.find(r=>r.checked).value;const table=document.createElement('table');const head=table.createTHead().insertRow();['Val','Drag','Equity','Förlust'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.append(th);});const tbody=table.createTBody();opts.forEach((o,i)=>{const l=Math.max(0,best-o.a.equity),tr=tbody.insertRow();if(l<1e-8)tr.className='best';const move=decodeMove(row.t.dice.join('')+o.a.code).moves.map(m=>describeLocation(m.from)+'/'+describeLocation(m.to)).join(', ');['ABCD'[i]+(i===chosen?' (ditt val)':'')+(l<1e-8?' ✓':''),move,o.a.equity.toFixed(4),l.toFixed(4)].forEach(v=>tr.insertCell().textContent=v);const f=quizGrid.querySelectorAll('.quiz-choice')[i];f.classList.toggle('correct',l<1e-8);f.classList.toggle('wrong',i===chosen&&l>=1e-8);f.setAttribute('aria-disabled','true');const cap=f.querySelector('figcaption');cap.classList.add(l<1e-8?'result-best':l<.02?'result-near':l<.08?'result-mid':'result-bad');const value=document.createElement('span');value.className='result-loss';value.textContent='−'+l.toFixed(4);if(l<1e-8)value.textContent='0.0000 · Bäst';cap.append(value);const choiceLabel=document.createElement('span');choiceLabel.className='result-choice-label';choiceLabel.textContent=i===chosen?'Ditt val':'\u00a0';cap.append(choiceLabel);appendResult(f,o.a,row.t.player);});appendOrigin(quizGrid.firstElementChild,row.t);updatePips();recordTraining(row,opts,loss);playEffects(loss);feedback.classList.toggle("result-ok",loss<1e-8);feedback.classList.toggle("result-error",loss>=1e-8);updateArrows();feedback.append(title,note,sourceDetails(row,opts));feedback.hidden=false;confidence.forEach(r=>r.disabled=true);updateConfirm();quizNext.hidden=false;});
 document.getElementById('modeAnalysis').addEventListener('click',()=>setMode(false));document.getElementById('modeTraining').addEventListener('click',()=>setMode(true));
@@ -1098,7 +1098,7 @@ function pickTrainingRow(rows){
  diagPick.repeat=quizUsed.has(picked.key);return picked;
 }
 function quizBoard(pos,turn,label){const original=document.getElementById("board"),oldCheckers=checkers.innerHTML,layer=document.getElementById("diceLayer"),oldDice=layer.innerHTML,oldOrientation=document.getElementById("orientationLayer").innerHTML,oldAria=layer.getAttribute("aria-label");let copy;try{renderPosition(pos);renderDice(turn);copy=original.cloneNode(true);}finally{checkers.innerHTML=oldCheckers;layer.innerHTML=oldDice;document.getElementById("orientationLayer").innerHTML=oldOrientation;layer.setAttribute("aria-label",oldAria);}const prefix="quiz"+(++quizSerial)+"-";const ids=new Map();[copy,...copy.querySelectorAll("[id]")].forEach(e=>{if(e.id){ids.set(e.id,prefix+e.id);e.id=prefix+e.id;}});copy.querySelectorAll("*").forEach(e=>{for(const a of [...e.attributes]){let v=a.value;for(const [old,n] of ids)v=v.replaceAll("url(#"+old+")","url(#"+n+")");if(v!==a.value)e.setAttribute(a.name,v);}});const f=document.createElement("figure"),caption=document.createElement("figcaption");caption.textContent=label;f.append(caption,copy);f.dataset.pips=JSON.stringify(pipCounts(pos));quizGrid.append(f);updatePips();}
-function createQuiz(){quizGrid.classList.remove("show-options");document.getElementById("showOptions").hidden=true;resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=pickTrainingRow(rows);if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);saveSeenQuestions();quizStatus.replaceChildren();const badge=document.createElement('span');badge.className='player-badge '+(row.t.player==='W'?'orange':'purple');badge.textContent='Du spelar '+(row.t.player==='W'?'orange':'lila');quizStatus.append(badge,document.createElement('br'),document.createTextNode('Välj bästa draget · '+rows.filter(r=>quizUsed.has(r.key)).length+'/'+rows.length+' visade i omgången'));const context=document.createElement('div');context.className='match-context';context.textContent=contextLabel(row.t.matchContext,row.t.player);quizStatus.append(context);quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');bindBoardZoom(f,i);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;document.getElementById("showOptions").hidden=false;quizNext.hidden=true;const hint=document.getElementById("zoomHint");hint.hidden=false;logDiagnostic(row,rows);hint.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"Håll muspekaren över eller dubbelklicka för att förstora.":"Dubbeltryck för att förstora ett alternativ.";}
+function createQuiz(){quizGrid.classList.remove("show-options");document.getElementById("showOptions").hidden=true;resetAnswer();quizGrid.replaceChildren();const rows=quizCandidates();let row=pickTrainingRow(rows);if(!row){quizStatus.textContent="Ingen position med fyra olika sparade motoralternativ för valt filter. Prova ett lägre gränsvärde.";quizNext.hidden=true;return;}quizUsed.add(row.key);saveSeenQuestions();quizStatus.replaceChildren();const badge=document.createElement('span');badge.className='player-badge '+(row.t.player==='W'?'orange':'purple');badge.textContent='Du spelar '+(row.t.player==='W'?'orange':'lila');quizStatus.append(badge,document.createElement('br'),document.createTextNode('Välj bästa draget · '+rows.filter(r=>quizUsed.has(r.key)).length+'/'+rows.length+' visade i omgången'));const context=document.createElement('div');context.className='match-context';context.textContent=contextLabel(row.t.matchContext,row.t.player);quizStatus.append(context);quizBoard(row.before,row.t,"Ursprungsposition");const opts=shuffled(row.opts);activeQuiz={row,opts};opts.forEach((o,i)=>{quizBoard(o.pos,row.t,"ABCD"[i]);drawMoveArrows(quizGrid.lastElementChild,row.before,row.t.player,decodeMove(row.t.dice.join("")+o.a.code).moves);const f=quizGrid.lastElementChild;f.classList.add('quiz-choice');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Alternativ '+ 'ABCD'[i]);f.setAttribute('aria-pressed','false');bindBoardZoom(f,i);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}});});answerBox.hidden=false;document.getElementById("showOptions").hidden=false;quizNext.hidden=true;const hint=document.getElementById("zoomHint");hint.hidden=false;logDiagnostic(row,rows);practiceStart();hint.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"Håll muspekaren över eller dubbelklicka för att förstora.":"Dubbeltryck för att förstora ett alternativ.";}
 document.getElementById("showOptions").onclick=()=>{quizGrid.classList.add("show-options");document.getElementById("showOptions").hidden=true;};
 document.getElementById("quizStart").addEventListener("click",()=>{clearQuiz();createQuiz();});quizNext.addEventListener("click",createQuiz);function refreshQuiz(){clearQuiz();if(document.body.classList.contains('mode-training'))createQuiz();}analysisPlayer.addEventListener("change",refreshQuiz);document.getElementById("equityFilter").addEventListener("change",refreshQuiz);
 
@@ -1229,6 +1229,1147 @@ cloudLogin.addEventListener('submit',e=>{e.preventDefault();cloudTask(async()=>{
 document.getElementById('cloudSync').onclick=()=>cloudTask(async()=>{await cloudPull();if(cloudUser)await syncTraining(cloudUser);});
 document.getElementById('cloudMigrate').onclick=()=>cloudTask(async()=>{if(!confirm('Kopiera denna enhets lokala matcher till ditt inloggade konto? Originalen behålls.'))return;const records=(await dbAction('readonly',s=>s.getAll())).filter(m=>m.profileId==='local-default');let n=0;for(const r of records){await cloudUpload(r);cloudMessage('Kopierar '+(++n)+' av '+records.length);}await cloudPull();});
 document.getElementById('cloudLogout').onclick=()=>cloudTask(async()=>{const {error}=await cloud.auth.signOut();if(error)throw Error(error.message);await switchCloud(null);});
+
+const interactiveEngine=(()=>{ const modules={"./side.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SIDES = void 0;
+exports.otherSide = otherSide;
+exports.sideIndex = sideIndex;
+/** Both sides, white first.
+ *
+ * @example
+ * ```ts
+ * import { SIDES } from "@johnmorrisdotca/sugoroku";
+ * console.log(SIDES);
+ * ```
+ */
+exports.SIDES = ["white", "black"];
+/** The other side.
+ *
+ * @param side - The side being examined: white or black.
+ * @returns The other side.
+ * @example
+ * ```ts
+ * import { otherSide } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(otherSide("white"));
+ * ```
+ */
+function otherSide(side) {
+    return side === "white" ? "black" : "white";
+}
+/** 0 for white and 1 for black: where a side's counts are kept in a position.
+ *
+ * @param side - The side being examined: white or black.
+ * @returns 0 for white and 1 for black: where a side's counts are kept in a position.
+ * @example
+ * ```ts
+ * import { sideIndex } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(sideIndex("black"));
+ * ```
+ */
+function sideIndex(side) {
+    return side === "white" ? 0 : 1;
+}
+
+},"./variants.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.VARIANT_KEYS = exports.VARIANTS = void 0;
+exports.isVariantKey = isVariantKey;
+exports.variantSpec = variantSpec;
+exports.startCounts = startCounts;
+exports.startReserve = startReserve;
+/** Own points: 24 is where a side's back checkers start, 6 the farthest point of its home board. */
+const STANDARD_LAYOUT = [
+    [24, 2],
+    [13, 5],
+    [8, 3],
+    [6, 5],
+];
+const BASE = {
+    checkers: 15,
+    dice: 2,
+    doubles: "four",
+    direction: "opposed",
+    opening: "roll-off",
+    goal: "first-off",
+    holdBelow: 0,
+    drawAfter: 0,
+};
+/**
+ * Every variant. Where each comes from, and where the sources disagree or say
+ * nothing, is in `docs/VARIANTS.md`.
+ *
+ * @example
+ * ```ts
+ * import { VARIANTS } from "@johnmorrisdotca/sugoroku";
+ * console.log(VARIANTS);
+ * ```
+ */
+exports.VARIANTS = {
+    /** The classic game. */
+    backgammon: { ...BASE, key: "backgammon", layout: STANDARD_LAYOUT },
+    /** All fifteen checkers start off the board, on the bar, and are entered with the dice. */
+    "backgammon-race": { ...BASE, key: "backgammon-race", layout: [] },
+    /** The same board, played to lose: whoever bears off every checker first loses. A game of 500 turns each is a draw. */
+    "anti-backgammon": { ...BASE, key: "anti-backgammon", layout: STANDARD_LAYOUT, goal: "last-off", drawAfter: 500 },
+    /** Four back checkers each instead of two: one is taken from the 6-point and one from the mid-point to the 23-point. */
+    nackgammon: {
+        ...BASE,
+        key: "nackgammon",
+        layout: [
+            [24, 2],
+            [23, 2],
+            [13, 4],
+            [8, 3],
+            [6, 4],
+        ],
+    },
+    /** All fifteen checkers start on the 24-point. */
+    "long-gammon": { ...BASE, key: "long-gammon", layout: [[24, 15]] },
+    /** Three checkers each, on the 24, 23 and 22 points. */
+    hypergammon: {
+        ...BASE,
+        key: "hypergammon",
+        checkers: 3,
+        layout: [
+            [24, 1],
+            [23, 1],
+            [22, 1],
+        ],
+    },
+    /** The Roman game: three dice, no doubles, both sides entering the same way round the same track. */
+    tabula: {
+        ...BASE,
+        key: "tabula",
+        layout: [],
+        dice: 3,
+        doubles: "none",
+        direction: "same",
+        opening: "die-each",
+        holdBelow: 12,
+    },
+};
+/** The variants' keys, in the order the demo lists them.
+ *
+ * @example
+ * ```ts
+ * import { VARIANT_KEYS } from "@johnmorrisdotca/sugoroku";
+ * console.log(VARIANT_KEYS);
+ * ```
+ */
+exports.VARIANT_KEYS = [
+    "backgammon",
+    "backgammon-race",
+    "anti-backgammon",
+    "nackgammon",
+    "long-gammon",
+    "hypergammon",
+    "tabula",
+];
+/** Whether `key` names a variant.
+ *
+ * @param key - The native variant, preset or localized-label key specified by the signature.
+ * @returns Whether `key` names a variant.
+ * @example
+ * ```ts
+ * import { isVariantKey } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(isVariantKey("tabula"));
+ * ```
+ */
+function isVariantKey(key) {
+    return typeof key === "string" && exports.VARIANT_KEYS.includes(key);
+}
+/** The row for a variant.
+ *
+ * @param key - The native variant, preset or localized-label key specified by the signature.
+ * @returns The row for a variant.
+ * @example
+ * ```ts
+ * import { variantSpec } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(variantSpec("tabula").dice);
+ * ```
+ */
+function variantSpec(key) {
+    return exports.VARIANTS[key];
+}
+/** Which points a side's checkers start on, as an array indexed by own point 1 to 24 (index 0 is point 1).
+ *
+ * @param spec - The native variant specification.
+ * @returns Which points a side's checkers start on, as an array indexed by own point 1 to 24 (index 0 is point 1).
+ * @example
+ * ```ts
+ * import { settingsFor, startCounts } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(startCounts(spec));
+ * ```
+ */
+function startCounts(spec) {
+    const counts = new Array(24).fill(0);
+    for (const [point, count] of spec.layout)
+        counts[point - 1] = count;
+    return counts;
+}
+/** How many checkers each side begins off the board, to be entered with the dice.
+ *
+ * @param spec - The native variant specification.
+ * @returns How many checkers each side begins off the board, to be entered with the dice.
+ * @example
+ * ```ts
+ * import { settingsFor, startReserve } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(startReserve(spec));
+ * ```
+ */
+function startReserve(spec) {
+    return spec.checkers - spec.layout.reduce((sum, [, count]) => sum + count, 0);
+}
+
+},"./board.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BAR = exports.POINTS = void 0;
+exports.startPosition = startPosition;
+exports.mirrorPoint = mirrorPoint;
+exports.boardPoint = boardPoint;
+exports.countAt = countAt;
+exports.opponentAt = opponentAt;
+exports.onBoard = onBoard;
+exports.inPlay = inPlay;
+exports.pipCount = pipCount;
+exports.allHome = allHome;
+exports.positionKey = positionKey;
+exports.checkersOf = checkersOf;
+exports.withCounts = withCounts;
+exports.inContact = inContact;
+const side_ts_1 = require("./side.js");
+const variants_ts_1 = require("./variants.js");
+/** The points on the board.
+ *
+ * @example
+ * ```ts
+ * import { POINTS } from "@johnmorrisdotca/sugoroku";
+ * console.log(POINTS);
+ * ```
+ */
+exports.POINTS = 24;
+/** The number a move's `from` has when a checker comes from the bar (or from off the board at the start of a race).
+ *
+ * @example
+ * ```ts
+ * import { BAR } from "@johnmorrisdotca/sugoroku";
+ * console.log(BAR);
+ * ```
+ */
+exports.BAR = 25;
+/** The position a variant starts from.
+ *
+ * @param spec - The native variant specification.
+ * @returns The position a variant starts from.
+ * @example
+ * ```ts
+ * import { settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(startPosition(spec).bar);
+ * ```
+ */
+function startPosition(spec) {
+    const counts = (0, variants_ts_1.startCounts)(spec);
+    const reserve = (0, variants_ts_1.startReserve)(spec);
+    return { points: [counts, [...counts]], bar: [0, 0], reserve: [reserve, reserve], off: [0, 0] };
+}
+/**
+ * The other side's own number for the point that is `side`'s own point `own`.
+ * With the sides going opposite ways round, a side's 24-point is the other's
+ * 1-point; going the same way, a point has the one number for both.
+ *
+ * @param spec - The native variant specification.
+ * @param own - A point in this side’s own numbering.
+ * @returns The other side's own number for the point that is `side`'s own point `own`. With the sides going opposite ways round, a side's 24-point is the other's 1-point; going the same way, a point has the one number for both.
+ * @example
+ * ```ts
+ * import { mirrorPoint, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(mirrorPoint(spec,24));
+ * ```
+ */
+function mirrorPoint(spec, own) {
+    return spec.direction === "opposed" ? exports.POINTS + 1 - own : own;
+}
+/**
+ * The point on the board, 1 to 24 counting the way white counts, that is
+ * `side`'s own point `own`. White's own numbers are the board's; black's are
+ * the board's reversed when the sides go opposite ways round.
+ *
+ * @param spec - The native variant specification.
+ * @param side - The side being examined: white or black.
+ * @param own - A point in this side’s own numbering.
+ * @returns The point on the board, 1 to 24 counting the way white counts, that is `side`'s own point `own`. White's own numbers are the board's; black's are the board's reversed when the sides go opposite ways round.
+ * @example
+ * ```ts
+ * import { boardPoint, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(boardPoint(spec,"black",24));
+ * ```
+ */
+function boardPoint(spec, side, own) {
+    return side === "white" ? own : mirrorPoint(spec, own);
+}
+/** How many of `side`'s checkers stand on its own point `own` (1 to 24).
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param own - A point in this side’s own numbering.
+ * @returns How many of `side`'s checkers stand on its own point `own` (1 to 24).
+ * @example
+ * ```ts
+ * import { countAt, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(countAt(position,"white",24));
+ * ```
+ */
+function countAt(position, side, own) {
+    return position.points[(0, side_ts_1.sideIndex)(side)][own - 1] ?? 0;
+}
+/** How many of the other side's checkers stand on the point that is `side`'s own point `own`.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param own - A point in this side’s own numbering.
+ * @returns How many of the other side's checkers stand on the point that is `side`'s own point `own`.
+ * @example
+ * ```ts
+ * import { opponentAt, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(opponentAt(spec,position,"white",24));
+ * ```
+ */
+function opponentAt(spec, position, side, own) {
+    return countAt(position, (0, side_ts_1.otherSide)(side), mirrorPoint(spec, own));
+}
+/** How many checkers `side` has on the board's points, not counting the bar, the reserve and those borne off.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @returns How many checkers `side` has on the board's points, not counting the bar, the reserve and those borne off.
+ * @example
+ * ```ts
+ * import { onBoard, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(onBoard(position,"white"));
+ * ```
+ */
+function onBoard(position, side) {
+    return position.points[(0, side_ts_1.sideIndex)(side)].reduce((sum, count) => sum + count, 0);
+}
+/** Every checker of `side` that is still in the game: on the board, on the bar or yet to enter.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @returns Every checker of `side` that is still in the game: on the board, on the bar or yet to enter.
+ * @example
+ * ```ts
+ * import { inPlay, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(inPlay(position,"white"));
+ * ```
+ */
+function inPlay(position, side) {
+    const i = (0, side_ts_1.sideIndex)(side);
+    return onBoard(position, side) + position.bar[i] + position.reserve[i];
+}
+/** The pip count of a side: the sum of every checker's distance from being borne off. A checker on the bar or yet to enter counts 25.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @returns The pip count of a side: the sum of every checker's distance from being borne off. A checker on the bar or yet to enter counts 25.
+ * @example
+ * ```ts
+ * import { pipCount, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(pipCount(position,"white"));
+ * ```
+ */
+function pipCount(position, side) {
+    const i = (0, side_ts_1.sideIndex)(side);
+    let total = 25 * (position.bar[i] + position.reserve[i]);
+    position.points[i].forEach((count, index) => {
+        total += count * (index + 1);
+    });
+    return total;
+}
+/** Whether every checker of `side` still in play is in its home board (own points 1 to 6): the condition for bearing off.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @returns Whether every checker of `side` still in play is in its home board (own points 1 to 6): the condition for bearing off.
+ * @example
+ * ```ts
+ * import { allHome, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(allHome(position,"white"));
+ * ```
+ */
+function allHome(position, side) {
+    const i = (0, side_ts_1.sideIndex)(side);
+    if (position.bar[i] > 0 || position.reserve[i] > 0)
+        return false;
+    const points = position.points[i];
+    for (let n = 7; n <= exports.POINTS; n += 1)
+        if ((points[n - 1] ?? 0) > 0)
+            return false;
+    return true;
+}
+/** A position as a short string that is the same for the same position, for keeping a set of them.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @returns A position as a short string that is the same for the same position, for keeping a set of them.
+ * @example
+ * ```ts
+ * import { positionKey, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(positionKey(position));
+ * ```
+ */
+function positionKey(position) {
+    return `${position.points[0].join(",")}|${position.points[1].join(",")}|${position.bar.join(",")}|${position.reserve.join(",")}|${position.off.join(",")}`;
+}
+/** The whole count of each side's checkers: on the board, on the bar, yet to enter, and off. Always the variant's `checkers`.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @returns The whole count of each side's checkers: on the board, on the bar, yet to enter, and off. Always the variant's `checkers`.
+ * @example
+ * ```ts
+ * import { checkersOf, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(checkersOf(position,"white"));
+ * ```
+ */
+function checkersOf(position, side) {
+    return inPlay(position, side) + position.off[(0, side_ts_1.sideIndex)(side)];
+}
+/** A copy of a position with some counts changed.
+ *
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param changes - The replacement checker-count fields.
+ * @returns A copy of a position with some counts changed.
+ * @example
+ * ```ts
+ * import { settingsFor, startPosition, withCounts } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(withCounts(position,{off:[0,0]}).off);
+ * ```
+ */
+function withCounts(position, changes) {
+    return {
+        points: changes.points ?? position.points,
+        bar: changes.bar ?? position.bar,
+        reserve: changes.reserve ?? position.reserve,
+        off: changes.off ?? position.off,
+    };
+}
+/**
+ * Whether the two sides can still hit one another. Once every checker of
+ * one side has gone past every checker of the other there is nothing more to
+ * play for but the race, and the game is a race.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @returns Whether the two sides can still hit one another. Once every checker of one side has gone past every checker of the other there is nothing more to play for but the race, and the game is a race.
+ * @example
+ * ```ts
+ * import { inContact, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(inContact(spec,position));
+ * ```
+ */
+function inContact(spec, position) {
+    if (position.bar[0] + position.bar[1] + position.reserve[0] + position.reserve[1] > 0)
+        return true;
+    // The rearmost checker of each side, as the board's point counted the way white counts.
+    const rear = (side) => {
+        const own = position.points[(0, side_ts_1.sideIndex)(side)];
+        for (let n = exports.POINTS; n >= 1; n -= 1)
+            if ((own[n - 1] ?? 0) > 0)
+                return n;
+        return 0;
+    };
+    const white = rear("white");
+    const black = rear("black");
+    if (white === 0 || black === 0)
+        return false;
+    if (spec.direction === "opposed") {
+        // White comes down from its rearmost point, black up from its own: they have met when white's is above black's on the board.
+        return white > mirrorPoint(spec, black);
+    }
+    // Going the same way, the trailing side can always hit the one in front.
+    const lowest = (side) => {
+        const own = position.points[(0, side_ts_1.sideIndex)(side)];
+        for (let n = 1; n <= exports.POINTS; n += 1)
+            if ((own[n - 1] ?? 0) > 0)
+                return n;
+        return exports.POINTS + 1;
+    };
+    return white > lowest("black") || black > lowest("white");
+}
+
+},"./moves.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.movesOfDie = movesOfDie;
+exports.applyMove = applyMove;
+const board_ts_1 = require("./board.js");
+const side_ts_1 = require("./side.js");
+/** Whether `side` may land a checker on its own point `to`: it is not held by two or more of the other side's, and the variant's hold-back rule allows it. */
+function openPoint(spec, position, side, to) {
+    if ((0, board_ts_1.opponentAt)(spec, position, side, to) >= 2)
+        return false;
+    const i = (0, side_ts_1.sideIndex)(side);
+    if (spec.holdBelow > 0 && to <= spec.holdBelow && (position.reserve[i] > 0 || position.bar[i] > 0))
+        return false;
+    return true;
+}
+/** The highest own point a side has a checker on, or 0. */
+function rearPoint(position, side) {
+    for (let n = board_ts_1.POINTS; n >= 1; n -= 1)
+        if ((0, board_ts_1.countAt)(position, side, n) > 0)
+            return n;
+    return 0;
+}
+/**
+ * Every move of one die that `side` may make from `position`, one for each
+ * point a checker can start from. A side with a checker on the bar must
+ * enter it first; a side that has not borne off may start a checker off the
+ * board (in a race) whenever it likes; and a side whose checkers are all
+ * home may bear off, by the exact die, or by a larger one from the highest
+ * point it has a checker on.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param die - One valid die value, from 1 to 6.
+ * @returns Every move of one die that `side` may make from `position`, one for each point a checker can start from. A side with a checker on the bar must enter it first; a side that has not borne off may start a checker off the board (in a race) whenever it likes; and a side whose checkers are all home may bear off, by the exact die, or by a larger one from the highest point it has a checker on.
+ * @example
+ * ```ts
+ * import { movesOfDie, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(movesOfDie(spec,position,"white",3));
+ * ```
+ */
+function movesOfDie(spec, position, side, die) {
+    const i = (0, side_ts_1.sideIndex)(side);
+    const moves = [];
+    const enter = board_ts_1.POINTS + 1 - die;
+    if (position.bar[i] > 0 || position.reserve[i] > 0) {
+        if (openPoint(spec, position, side, enter))
+            moves.push({ from: board_ts_1.BAR, to: enter, die, hit: (0, board_ts_1.opponentAt)(spec, position, side, enter) === 1 });
+        if (position.bar[i] > 0)
+            return moves;
+    }
+    const home = (0, board_ts_1.allHome)(position, side);
+    const rear = rearPoint(position, side);
+    for (let from = board_ts_1.POINTS; from >= 1; from -= 1) {
+        if ((0, board_ts_1.countAt)(position, side, from) === 0)
+            continue;
+        const to = from - die;
+        if (to >= 1) {
+            if (openPoint(spec, position, side, to))
+                moves.push({ from, to, die, hit: (0, board_ts_1.opponentAt)(spec, position, side, to) === 1 });
+        }
+        else if (home && (to === 0 || from === rear)) {
+            moves.push({ from, to: 0, die, hit: false });
+        }
+    }
+    return moves;
+}
+/** The position after a move. Does not check that the move is legal.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param move - A native legal move, including die and hit status.
+ * @returns The position after a move. Does not check that the move is legal.
+ * @example
+ * ```ts
+ * import { applyMove, legalPlaysOf, newGame, rollOpening, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * const game = rollOpening(newGame(settings),[3,1]);
+ * const play = legalPlaysOf(game)[0];
+ * const move = play.moves[0];
+ * console.log(applyMove(spec,position,"white",move).bar);
+ * ```
+ */
+function applyMove(spec, position, side, move) {
+    const i = (0, side_ts_1.sideIndex)(side);
+    const j = (0, side_ts_1.sideIndex)((0, side_ts_1.otherSide)(side));
+    const mine = [...position.points[i]];
+    const bar = [position.bar[0], position.bar[1]];
+    const reserve = [position.reserve[0], position.reserve[1]];
+    const off = [position.off[0], position.off[1]];
+    const theirs = [...position.points[j]];
+    if (move.from === board_ts_1.BAR) {
+        if (bar[i] > 0)
+            bar[i] -= 1;
+        else
+            reserve[i] -= 1;
+    }
+    else {
+        mine[move.from - 1] = (mine[move.from - 1] ?? 0) - 1;
+    }
+    if (move.to === 0) {
+        off[i] += 1;
+    }
+    else {
+        mine[move.to - 1] = (mine[move.to - 1] ?? 0) + 1;
+        if (move.hit) {
+            theirs[(0, board_ts_1.mirrorPoint)(spec, move.to) - 1] = 0;
+            bar[j] += 1;
+        }
+    }
+    const points = i === 0 ? [mine, theirs] : [theirs, mine];
+    return (0, board_ts_1.withCounts)(position, { points, bar, reserve, off });
+}
+
+},"./plays.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.diceToPlay = diceToPlay;
+exports.diceMustPlay = diceMustPlay;
+exports.canPlayAll = canPlayAll;
+exports.nextMoves = nextMoves;
+exports.legalPlays = legalPlays;
+exports.playMoves = playMoves;
+const board_ts_1 = require("./board.js");
+const moves_ts_1 = require("./moves.js");
+/** The dice a roll gives to play, highest first: a double of a game that plays doubles four times is four of them.
+ *
+ * @param spec - The native variant specification.
+ * @param roll - The valid dice as thrown, in throw order.
+ * @returns The dice a roll gives to play, highest first: a double of a game that plays doubles four times is four of them.
+ * @example
+ * ```ts
+ * import { diceToPlay, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(diceToPlay(spec,[3,3]));
+ * ```
+ */
+function diceToPlay(spec, roll) {
+    const first = roll[0];
+    if (spec.doubles === "four" && roll.length === 2 && first !== undefined && roll[1] === first)
+        return [first, first, first, first];
+    return [...roll].sort((a, b) => b - a);
+}
+/** Whether the dice `a` are a better set to have played than `b`: more of them, and of equal number, higher ones (both highest first). */
+function better(a, b) {
+    if (a.length !== b.length)
+        return a.length > b.length;
+    for (let i = 0; i < a.length; i += 1)
+        if (a[i] !== b[i])
+            return (a[i] ?? 0) > (b[i] ?? 0);
+    return false;
+}
+const without = (dice, index) => dice.filter((_, i) => i !== index);
+/**
+ * WHICH DICE MUST BE PLAYED. A side must play as many of its dice as it can;
+ * where it cannot play them all and could play either of two (or more) sets,
+ * it must play the higher: with two dice, if only one can be played, it is the
+ * larger one when it can. Returned highest first, from the dice as
+ * `diceToPlay` gives them.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param dice - Dice values as thrown, or a reproducible source specified by the signature.
+ * @returns WHICH DICE MUST BE PLAYED. A side must play as many of its dice as it can; where it cannot play them all and could play either of two (or more) sets, it must play the higher: with two dice, if only one can be played, it is the larger one when it can. Returned highest first, from the dice as `diceToPlay` gives them.
+ * @example
+ * ```ts
+ * import { diceMustPlay, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(diceMustPlay(spec,position,"white",[3,1]));
+ * ```
+ */
+function diceMustPlay(spec, position, side, dice) {
+    const memo = new Map();
+    const best = (at, left) => {
+        if (left.length === 0)
+            return [];
+        const key = `${(0, board_ts_1.positionKey)(at)}#${left.join("")}`;
+        const known = memo.get(key);
+        if (known !== undefined)
+            return known;
+        let result = [];
+        const tried = new Set();
+        search: for (let k = 0; k < left.length; k += 1) {
+            const die = left[k];
+            if (tried.has(die))
+                continue;
+            tried.add(die);
+            const rest = without(left, k);
+            for (const move of (0, moves_ts_1.movesOfDie)(spec, at, side, die)) {
+                const candidate = [die, ...best((0, moves_ts_1.applyMove)(spec, at, side, move), rest)].sort((a, b) => b - a);
+                if (better(candidate, result))
+                    result = candidate;
+                if (result.length === left.length)
+                    break search;
+            }
+        }
+        memo.set(key, result);
+        return result;
+    };
+    return best(position, dice);
+}
+/** Whether every die of `need` (highest first) can be played from `position`, in some order.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param need - The dice remaining to play.
+ * @param failed - Optional failed-position cache for the recursive legal-play search.
+ * @returns Whether every die of `need` (highest first) can be played from `position`, in some order.
+ * @example
+ * ```ts
+ * import { canPlayAll, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(canPlayAll(spec,position,"white",[3,1]));
+ * ```
+ */
+function canPlayAll(spec, position, side, need, failed = new Set()) {
+    const go = (at, left) => {
+        if (left.length === 0)
+            return true;
+        const key = `${(0, board_ts_1.positionKey)(at)}#${left.join("")}`;
+        if (failed.has(key))
+            return false;
+        const tried = new Set();
+        for (let k = 0; k < left.length; k += 1) {
+            const die = left[k];
+            if (tried.has(die))
+                continue;
+            tried.add(die);
+            const rest = without(left, k);
+            for (const move of (0, moves_ts_1.movesOfDie)(spec, at, side, die))
+                if (go((0, moves_ts_1.applyMove)(spec, at, side, move), rest))
+                    return true;
+        }
+        failed.add(key);
+        return false;
+    };
+    return go(position, need);
+}
+/**
+ * The moves that may be made next, by a side that still has the dice `need`
+ * (highest first) to play from `position`: every move that leaves the rest
+ * of `need` playable. Where one checker could be borne off by either of two
+ * dice, both moves are offered.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param need - The dice remaining to play.
+ * @returns The moves that may be made next, by a side that still has the dice `need` (highest first) to play from `position`: every move that leaves the rest of `need` playable. Where one checker could be borne off by either of two dice, both moves are offered.
+ * @example
+ * ```ts
+ * import { nextMoves, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(nextMoves(spec,position,"white",[3,1]));
+ * ```
+ */
+function nextMoves(spec, position, side, need) {
+    const moves = [];
+    const failed = new Set();
+    const tried = new Set();
+    for (let k = 0; k < need.length; k += 1) {
+        const die = need[k];
+        if (tried.has(die))
+            continue;
+        tried.add(die);
+        const rest = without(need, k);
+        for (const move of (0, moves_ts_1.movesOfDie)(spec, position, side, die))
+            if (canPlayAll(spec, (0, moves_ts_1.applyMove)(spec, position, side, move), side, rest, failed))
+                moves.push(move);
+    }
+    return moves;
+}
+/**
+ * Every different turn a side may make with a roll: one for each position
+ * that playing the roll as the rules require can leave, with one way of
+ * getting there. A side that cannot move has the one play of no moves.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param roll - The valid dice as thrown, in throw order.
+ * @returns Every different turn a side may make with a roll: one for each position that playing the roll as the rules require can leave, with one way of getting there. A side that cannot move has the one play of no moves.
+ * @example
+ * ```ts
+ * import { legalPlays, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * console.log(legalPlays(spec,position,"white",[3,1]).length);
+ * ```
+ */
+function legalPlays(spec, position, side, roll) {
+    const need = diceMustPlay(spec, position, side, diceToPlay(spec, roll));
+    const found = new Map();
+    const seen = new Set();
+    const failed = new Set();
+    const go = (at, left, moves) => {
+        if (left.length === 0) {
+            const key = (0, board_ts_1.positionKey)(at);
+            if (!found.has(key))
+                found.set(key, { moves, position: at });
+            return;
+        }
+        const visit = `${(0, board_ts_1.positionKey)(at)}#${left.join("")}`;
+        if (seen.has(visit))
+            return;
+        seen.add(visit);
+        const tried = new Set();
+        for (let k = 0; k < left.length; k += 1) {
+            const die = left[k];
+            if (tried.has(die))
+                continue;
+            tried.add(die);
+            const rest = without(left, k);
+            for (const move of (0, moves_ts_1.movesOfDie)(spec, at, side, die)) {
+                const next = (0, moves_ts_1.applyMove)(spec, at, side, move);
+                if (canPlayAll(spec, next, side, rest, failed))
+                    go(next, rest, [...moves, move]);
+            }
+        }
+    };
+    go(position, need, []);
+    return [...found.values()];
+}
+/** The position after a list of moves, made one after another.
+ *
+ * @param spec - The native variant specification.
+ * @param position - The native checker counts, bar, reserve and borne-off counts.
+ * @param side - The side being examined: white or black.
+ * @param moves - Legal checker moves in their played order.
+ * @returns The position after a list of moves, made one after another.
+ * @example
+ * ```ts
+ * import { legalPlaysOf, newGame, playMoves, rollOpening, settingsFor, startPosition } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * const position = startPosition(spec);
+ * const game = rollOpening(newGame(settings),[3,1]);
+ * const play = legalPlaysOf(game)[0];
+ * console.log(playMoves(spec,position,"white",play.moves).bar);
+ * ```
+ */
+function playMoves(spec, position, side, moves) {
+    return moves.reduce((at, move) => (0, moves_ts_1.applyMove)(spec, at, side, move), position);
+}
+
+},"./rules.js":function(require,module,exports){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PRESETS = exports.CUBE_LIMIT = exports.DEFAULT_RULES = void 0;
+exports.rulesProblems = rulesProblems;
+exports.resolveRules = resolveRules;
+exports.cubeInPlay = cubeInPlay;
+exports.presetByName = presetByName;
+exports.presetByKey = presetByKey;
+exports.settingsFor = settingsFor;
+const variants_ts_1 = require("./variants.js");
+/** The rules a variant is played with when nothing else is asked: a single game with no cube and no gammons.
+ *
+ * @example
+ * ```ts
+ * import { DEFAULT_RULES } from "@johnmorrisdotca/sugoroku";
+ * console.log(DEFAULT_RULES);
+ * ```
+ */
+exports.DEFAULT_RULES = {
+    points: 1,
+    cube: false,
+    crawford: true,
+    jacoby: false,
+    beaver: false,
+    gammons: false,
+};
+/** What goes wrong with a set of rules, as sentences; empty when they are fine.
+ *
+ * @param rules - The complete or partial native rules specified by the signature.
+ * @param variant - The variant key or resolved specification.
+ * @returns What goes wrong with a set of rules, as sentences; empty when they are fine.
+ * @example
+ * ```ts
+ * import { rulesProblems, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(rulesProblems(settings.rules,spec));
+ * ```
+ */
+function rulesProblems(rules, variant) {
+    const problems = [];
+    if (!Number.isInteger(rules.points) || rules.points < 0)
+        problems.push("points must be 0 (money play) or a whole number of points");
+    if (rules.jacoby && rules.points !== 0)
+        problems.push("the Jacoby rule is for money play (points: 0)");
+    if (rules.beaver && rules.points !== 0)
+        problems.push("a beaver is for money play (points: 0)");
+    if ((rules.jacoby || rules.beaver) && !rules.cube)
+        problems.push("the Jacoby rule and beavers need the cube");
+    if (rules.jacoby && !rules.gammons)
+        problems.push("the Jacoby rule is about gammons, which are off");
+    if (variant !== undefined && variant.goal === "last-off" && (rules.cube || rules.gammons))
+        problems.push("a game played to lose has no cube and no gammons");
+    return problems;
+}
+/** The rules with anything left out filled from `DEFAULT_RULES`. Throws if the result is not a set of rules that can be played.
+ *
+ * @param rules - The complete or partial native rules specified by the signature.
+ * @param variant - The variant key or resolved specification.
+ * @returns The rules with anything left out filled from `DEFAULT_RULES`. Throws if the result is not a set of rules that can be played.
+ * @example
+ * ```ts
+ * import { resolveRules, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * const spec = settings.variant;
+ * console.log(resolveRules({points:5,cube:true},spec));
+ * ```
+ */
+function resolveRules(rules = {}, variant) {
+    const resolved = { ...exports.DEFAULT_RULES, ...rules };
+    const problems = rulesProblems(resolved, variant);
+    if (problems.length > 0)
+        throw new Error(`These rules cannot be played: ${problems.join("; ")}.`);
+    return resolved;
+}
+/** Whether the cube is in play in a game of a match, given whether this is the Crawford game.
+ *
+ * @param rules - The complete or partial native rules specified by the signature.
+ * @param crawfordGame - Whether this is the match’s cube-free Crawford game.
+ * @returns Whether the cube is in play in a game of a match, given whether this is the Crawford game.
+ * @example
+ * ```ts
+ * import { cubeInPlay, settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * const settings = settingsFor("backgammon",{points:5,cube:true});
+ * console.log(cubeInPlay(settings.rules,false));
+ * ```
+ */
+function cubeInPlay(rules, crawfordGame) {
+    return rules.cube && rules.points !== 1 && !crawfordGame;
+}
+/** The most the cube can show.
+ *
+ * @example
+ * ```ts
+ * import { CUBE_LIMIT } from "@johnmorrisdotca/sugoroku";
+ * console.log(CUBE_LIMIT);
+ * ```
+ */
+exports.CUBE_LIMIT = 64;
+const MATCH = (points) => ({
+    points,
+    cube: true,
+    crawford: true,
+    jacoby: false,
+    beaver: false,
+    gammons: true,
+});
+const SINGLE = exports.DEFAULT_RULES;
+/** Every named way of playing, in the order of `docs/VARIANTS.md`.
+ *
+ * @example
+ * ```ts
+ * import { PRESETS } from "@johnmorrisdotca/sugoroku";
+ * console.log(PRESETS);
+ * ```
+ */
+exports.PRESETS = [
+    {
+        key: "backgammon",
+        variant: "backgammon",
+        rules: SINGLE,
+        names: ["Backgammon", "Backgammon Level 2", "Backgammon Level 3", "Casual Backgammon"],
+    },
+    { key: "backgammon-3", variant: "backgammon", rules: MATCH(3), names: ["Backgammon (3 Point)"] },
+    {
+        key: "backgammon-5",
+        variant: "backgammon",
+        rules: MATCH(5),
+        names: ["Backgammon (5 Point)", "Pro Backgammon", "Pro Backgammon Level 2"],
+    },
+    { key: "backgammon-7", variant: "backgammon", rules: MATCH(7), names: ["Backgammon (7 Point)"] },
+    { key: "backgammon-9", variant: "backgammon", rules: MATCH(9), names: ["Backgammon (9 Point)", "Pro Backgammon-9"] },
+    {
+        key: "backgammon-race",
+        variant: "backgammon-race",
+        rules: SINGLE,
+        names: ["Backgammon Race", "Backgammon Race Level 2"],
+    },
+    { key: "backgammon-race-5", variant: "backgammon-race", rules: MATCH(5), names: ["Pro Backgammon Race"] },
+    { key: "anti-backgammon", variant: "anti-backgammon", rules: SINGLE, names: ["Anti-Backgammon"] },
+    { key: "nackgammon", variant: "nackgammon", rules: SINGLE, names: ["Nackgammon"] },
+    { key: "nackgammon-3", variant: "nackgammon", rules: MATCH(3), names: ["Nackgammon (3 Point)"] },
+    { key: "nackgammon-5", variant: "nackgammon", rules: MATCH(5), names: ["Nackgammon (5 Point)", "Pro Nackgammon"] },
+    { key: "nackgammon-7", variant: "nackgammon", rules: MATCH(7), names: ["Nackgammon (7 Point)"] },
+    { key: "nackgammon-9", variant: "nackgammon", rules: MATCH(9), names: ["Nackgammon (9 Point)"] },
+    { key: "long-gammon", variant: "long-gammon", rules: SINGLE, names: ["Long Gammon"] },
+    { key: "long-gammon-3", variant: "long-gammon", rules: MATCH(3), names: ["Long Gammon (3 Point)"] },
+    { key: "long-gammon-5", variant: "long-gammon", rules: MATCH(5), names: ["Long Gammon (5 Point)"] },
+    { key: "long-gammon-7", variant: "long-gammon", rules: MATCH(7), names: ["Long Gammon (7 Point)"] },
+    { key: "long-gammon-9", variant: "long-gammon", rules: MATCH(9), names: ["Long Gammon (9 Point)"] },
+    { key: "hypergammon", variant: "hypergammon", rules: SINGLE, names: ["Hypergammon"] },
+    { key: "hypergammon-3", variant: "hypergammon", rules: MATCH(3), names: ["Hypergammon (3 Point)"] },
+    { key: "hypergammon-5", variant: "hypergammon", rules: MATCH(5), names: ["Hypergammon (5 Point)"] },
+    { key: "tabula", variant: "tabula", rules: SINGLE, names: ["Tabula"] },
+];
+/** The preset a site's printed name leads to, or undefined. Case and spacing around the name do not matter.
+ *
+ * @param name - The colour property, preset name or sound identifier specified by this signature.
+ * @returns The matching preset, or undefined for an unknown name.
+ * @example
+ * ```ts
+ * import { presetByName } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(presetByName("backgammon")?.key);
+ * ```
+ */
+function presetByName(name) {
+    const wanted = name.trim().toLowerCase();
+    return exports.PRESETS.find((preset) => preset.names.some((one) => one.toLowerCase() === wanted));
+}
+/** The preset with this key, or undefined.
+ *
+ * @param key - The native variant, preset or localized-label key specified by the signature.
+ * @returns The matching preset, or undefined for an unknown key.
+ * @example
+ * ```ts
+ * import { PRESETS, presetByKey } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(presetByKey(PRESETS[0].key)?.names);
+ * ```
+ */
+function presetByKey(key) {
+    return exports.PRESETS.find((preset) => preset.key === key);
+}
+/** Settings from a variant key (or a row) and rules, left-out rules filled in.
+ *
+ * @param variant - The variant key or resolved specification.
+ * @param rules - The complete or partial native rules specified by the signature.
+ * @returns Settings from a variant key (or a row) and rules, left-out rules filled in.
+ * @example
+ * ```ts
+ * import { settingsFor } from "@johnmorrisdotca/sugoroku";
+ *
+ * console.log(settingsFor("nackgammon",{points:5}).variant.key);
+ * ```
+ */
+function settingsFor(variant, rules = {}) {
+    if (typeof variant === "string" && !(0, variants_ts_1.isVariantKey)(variant))
+        throw new Error(`${variant} is not a variant`);
+    const spec = typeof variant === "string" ? (0, variants_ts_1.variantSpec)(variant) : variant;
+    return { variant: spec, rules: resolveRules(rules, spec) };
+}
+
+}};const cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;modules[n](req,m,m.exports);}return cache[n].exports;}
+
+const E=req("./plays.js"), M=req("./moves.js"), spec=req("./rules.js").settingsFor("backgammon").variant;
+function native(p){return {points:[Array.from({length:24},(_,i)=>p.W[i+1]||0),Array.from({length:24},(_,i)=>p.B[24-i]||0)],bar:[p.bar.W,p.bar.B],off:[p.off.W,p.off.B],reserve:[0,0]};}
+function fixed(p){let r={W:{},B:{},bar:{W:p.bar[0],B:p.bar[1]},off:{W:p.off[0],B:p.off[1]}};p.points.forEach((a,j)=>a.forEach((v,i)=>{if(v)r[j?'B':'W'][j?24-i:i+1]=v;}));return r;}
+ return {E,M,spec,native,fixed}; })();
+let practice=null;
+const practiceBox=document.getElementById('practiceBox');
+function practiceStart(){
+ if(!activeQuiz)return;
+ const {E,spec,native}=interactiveEngine,t=activeQuiz.row.t,pos=native(activeQuiz.row.before),side=t.player==='W'?'white':'black';
+ practice={pos,side,t,need:E.diceMustPlay(spec,pos,side,E.diceToPlay(spec,t.dice)),order:[...t.dice],stack:[],selected:null};
+ practiceBox.hidden=false;answerBox.hidden=true;practicePaint();
+}
+function practicePaint(){
+ const q=practice;if(!q)return;
+ const {E,spec,fixed}=interactiveEngine, pos=fixed(q.pos),old=quizGrid.firstElementChild;
+ quizBoard(pos,{...q.t,dice:q.order},'Interaktivt huvudbräde');const f=quizGrid.lastElementChild;old.replaceWith(f);updatePips();
+ const svg=f.querySelector('svg'),ms=E.nextMoves(spec,q.pos,q.side,q.need),loc=n=>n===25?'bar':n===0?'off':q.t.player==='W'?n:25-n;
+ const targets=ms.filter(m=>loc(m.from)===q.selected);
+ function hit(n,x,y,w,h){const legal=targets.some(m=>loc(m.to)===n),source=ms.some(m=>loc(m.from)===n);const r=svgElement('rect',{x,y,width:w,height:h,rx:5,fill:legal?'#f7d789':'transparent','fill-opacity':legal?'.24':'0',stroke:legal?'#f7d789':q.selected===n?'#fff0c8':'none','stroke-width':4,style:'cursor:'+(legal||source?'pointer':'default')});r.addEventListener('click',()=>practiceClick(n));svg.append(r);}
+ for(let n=1;n<=24;n++){const a=getPointPosition(n);hit(n,a.x-radius,a.isTop?topY:topY+boardDepth/2,pointWidth,boardDepth/2);}
+ hit('bar',530,q.t.player==='W'?topY:topY+boardDepth/2,pointWidth,boardDepth/2);
+ hit('off',1110,q.t.player==='W'?571:75,96,433);
+ const center=q.t.player==='W'?287:853;const diceHit=svgElement('rect',{x:center-84,y:topY+boardDepth/2-37,width:168,height:74,fill:'transparent',style:'cursor:pointer'});diceHit.addEventListener('click',()=>{q.order.reverse();practicePaint();});svg.append(diceHit);
+ document.getElementById('practiceStatus').textContent=q.need.length?'Tärningar kvar: '+q.need.join(' · ')+' · Klicka på en bricka och sedan destinationen.':'Draget färdigt – du kan ångra eller återställa.';
+ document.getElementById('practiceUndo').disabled=!q.stack.length;
+}
+function practiceClick(n){const q=practice,{E,M,spec}=interactiveEngine,loc=v=>v===25?'bar':v===0?'off':q.t.player==='W'?v:25-v;const ms=E.nextMoves(spec,q.pos,q.side,q.need);const m=ms.filter(m=>loc(m.from)===q.selected&&loc(m.to)===n).sort((a,b)=>q.order.indexOf(a.die)-q.order.indexOf(b.die))[0];if(m){q.stack.push({pos:q.pos,need:[...q.need],order:[...q.order]});q.pos=M.applyMove(spec,q.pos,q.side,m);q.need.splice(q.need.indexOf(m.die),1);q.selected=null;}else q.selected=ms.some(m=>loc(m.from)===n)?n:null;practicePaint();}
+document.getElementById('practiceUndo').onclick=()=>{if(!practice?.stack.length)return;Object.assign(practice,practice.stack.pop(),{selected:null});practicePaint();};
+document.getElementById('practiceReset').onclick=practiceStart;
+document.getElementById('practiceClassic').onclick=()=>{if(!activeQuiz)return;const old=quizGrid.firstElementChild;quizBoard(activeQuiz.row.before,activeQuiz.row.t,'Ursprungsposition');old.replaceWith(quizGrid.lastElementChild);practice=null;practiceBox.hidden=true;answerBox.hidden=false;updatePips();};
+
 (async()=>{await initLibrary();if(cloud)await cloudTask(async()=>{const {data,error}=await cloud.auth.getSession();if(error)throw Error(error.message);if(data.session)await switchCloud(data.session.user);});else cloudMessage('Molntjänsten kunde inte laddas. Lokalt bibliotek fungerar fortfarande.');})();
 
 </script>
