@@ -268,7 +268,7 @@ body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-opt
 <body>
 <header>
 <h1><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg><span>Bertil Prime</span><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg></h1>
-<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.10.12 – Etapp 5A.2</span>
+<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.10.13 – Etapp 5A.2</span>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="checkerSound" type="checkbox" checked> Brickljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -2544,15 +2544,32 @@ async function demonstrateBest(q,row,best){
  replay.disabled=true;response.classList.add('prime-collapsed');
  try{await wait(250);if(!live())return;
  q.pos=start;q.need=[...need];q.order=[...row.t.dice];practicePaint();status.textContent='GNU:s bästa drag – ursprungsposition';
- quizGrid.firstElementChild.animate?.([{opacity:.45},{opacity:1}],{duration:300});await wait(650);
- for(const [i,step] of path.entries()){if(!live())return;q.pos=step.next;q.need=step.left;practicePaint();status.textContent='GNU:s bästa drag – '+(i+1)+'/'+path.length;quizGrid.firstElementChild.animate?.([{opacity:.75},{opacity:1}],{duration:220});await wait(550);}
+ await wait(2000);
+ for(const [i,step] of path.entries()){
+  if(!live())return;
+  const svg=quizGrid.firstElementChild.querySelector('svg'), player=q.t.player, before=fixed(q.pos), after=fixed(step.next), m=step.m;
+  const loc=n=>player==='W'?n:25-n;
+  const coords=(n,p)=>{if(n===0)return {x:1158,y:player==='W'?981-(Math.max(1,p.off[player])-1)*25:83+(Math.max(1,p.off[player])-1)*25};const bar=n===25, pt=bar?{x:530+radius,isTop:player==='W'}:getPointPosition(loc(n)), count=bar?p.bar[player]:p[player][loc(n)]||0;return {x:pt.x,y:pt.isTop?topY+radius+(Math.min(5,Math.max(1,count))-1)*pointWidth:bottomY-radius-(Math.min(5,Math.max(1,count))-1)*pointWidth};};
+  const from=coords(m.from,before),to=coords(m.to,after), layer=svgElement('g',{'pointer-events':'none'});svg.append(layer);
+  const source=[...svg.querySelectorAll('circle.checker')].find(c=>Math.abs(+c.getAttribute('cx')-from.x)<1&&Math.abs(+c.getAttribute('cy')-from.y)<1&&c.classList.contains(player==='W'?'checker-orange':'checker-purple'));
+  const ring=svgElement('circle',{cx:from.x,cy:from.y,r:radius+5,fill:'none',stroke:'#ffe4a0','stroke-width':5});layer.append(ring);
+  const shape=m.to===0?null:svg.querySelectorAll('polygon.point-orange,polygon.point-purple')[[...topNumbers,...bottomNumbers].indexOf(loc(m.to))];
+  if(shape){shape.style.stroke='#ffe4a0';shape.style.strokeWidth='3';shape.style.filter='brightness(1.25)';}
+  status.textContent='GNU:s bästa drag – '+(i+1)+'/'+path.length;
+  await wait(500);if(!live()){layer.remove();return;}
+  const moving=source?source.cloneNode(true):svgElement('circle',{cx:from.x,cy:from.y,r:radius,fill:player==='W'?'#e7a54a':'#a45ba5'});layer.append(moving);ring.remove();if(source&&(m.from===25?before.bar[player]:before[player][loc(m.from)])<=5)source.style.visibility='hidden';
+  const dx=to.x-from.x,dy=to.y-from.y;const duration=850;const begin=performance.now();
+  await new Promise(resolve=>{function frame(now){if(!live()){resolve();return;}const t=Math.min(1,(now-begin)/duration),e=t*t*(3-2*t);moving.setAttribute('transform',`translate(${dx*e} ${dy*e})`);if(t<1)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});
+  if(!live()){layer.remove();return;}q.pos=step.next;q.need=step.left;practicePaint();const opp=player==='W'?'B':'W';void checkerPlonk(m.to===0?'off':after.bar[opp]>before.bar[opp]?'hit':'move');status.textContent='GNU:s bästa drag – '+(i+1)+'/'+path.length;await wait(850);
+ }
+
  if(live())status.textContent='GNU:s bästa drag visas – studera slutpositionen.';
  }finally{if(live()){replay.disabled=false;el('practiceUndo').disabled=true;}}
 }
 function offerBest(q,row,best){
  const replay=el('primeReplay');replay.hidden=false;
  const run=()=>demonstrateBest(q,row,best).catch(e=>{if(practice===q){el('practiceStatus').textContent='Bästa draget kunde inte demonstreras: '+e.message;el('quizResponse').classList.remove('prime-collapsed');replay.disabled=false;}});
- replay.onclick=run;setTimeout(()=>{if(practice===q&&answered)run();},1250);
+ replay.onclick=run;setTimeout(()=>{if(practice===q&&answered)run();},2500);
 }
 document.getElementById('practiceUndo').onclick=()=>{if(!practice?.stack.length)return;Object.assign(practice,practice.stack.pop(),{selected:null});practicePaint();};
 document.getElementById('practiceReset').onclick=practiceStart;
