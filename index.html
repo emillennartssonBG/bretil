@@ -236,6 +236,33 @@ body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-opt
 body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox{grid-column:3;grid-row:1;gap:3px;padding:2px} body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox button{min-height:30px;padding:3px 6px;font-size:12px} body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeConfidence{flex-wrap:wrap;justify-content:center} body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceStatus{font-size:10px}
 body.mode-training header{height:38px;min-height:38px;padding:2px 8px!important} body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizResponse:has(#quizFeedback:not([hidden])){top:3px;bottom:auto;max-height:calc(100dvh - 48px)}
 }
+
+/* 5A.2: board-first layout and fullscreen */
+
+body.mode-training:has(#practiceBox:not([hidden])):not(:has(#quizGrid.show-options)) main {padding:0!important;margin:0!important;max-width:none!important;width:100%!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) { --board-h:min(calc(100dvh - 150px),calc((100vw - 200px)/1.261)); --board-w:calc(var(--board-h)*1.261); width:100%!important;max-width:none!important;box-sizing:border-box; padding:8px 0!important; margin:0!important; height:auto!important; min-height:0!important; grid-template-columns:minmax(0,1fr) var(--board-w) minmax(0,1fr);grid-template-rows:var(--board-h) auto;gap:6px 0;align-content:start;justify-content:center;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizGrid {grid-area:1/2; width:100%;height:100%;margin:0!important;padding:0!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizGrid figure:first-child {margin:0!important;padding:0!important; width:100%!important;height:100%!important;max-width:none!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizGrid figure:first-child svg {display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizStatus {grid-area:1/1; padding:4px;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox {grid-area:2/2; margin:0!important;padding:0!important;align-self:start;gap:4px;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizResponse:has(#quizFeedback:not([hidden])) {left:auto;right:4px;}
+#primeFullscreen {font-family:Arial,sans-serif;line-height:1;}
+@media (orientation:portrait) and (max-width:700px) {
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) {--board-w:min(100vw,calc((100dvh - 210px)*1.261));--board-h:calc(var(--board-w)/1.261);grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--board-h) auto;gap:4px;justify-items:center;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizStatus {grid-area:1/1;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizGrid {grid-area:2/1;width:var(--board-w);}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox {grid-area:3/1;width:100%;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizResponse:has(#quizFeedback:not([hidden])) {right:0;}
+}
+@media (orientation:landscape) and (max-height:550px) {
+body.mode-training header {height:32px!important;min-height:32px!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) {--board-h:min(calc(100dvh - 40px),calc((100vw - 210px)/1.261));grid-template-columns:minmax(0,1fr) var(--board-w) minmax(0,1fr);grid-template-rows:var(--board-h);padding:3px 0!important;gap:0;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox {grid-area:1/3;align-self:center; padding:2px!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #quizStatus {font-size:10px;line-height:1.15;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox button {min-height:28px;padding:3px 5px;}
+body.mode-training header .brand-tagline {font-size:12px;}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -243,7 +270,7 @@ body.mode-training header{height:38px;min-height:38px;padding:2px 8px!important}
 <body>
 <header>
 <h1><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg><span>Bertil Prime</span><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg></h1>
-<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.10.8 – Etapp 5A.1</span>
+<p class="brand-tagline">The art of better decisions.</p><span class="brand-version">Version 4.10.9 – Etapp 5A.1</span>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="checkerSound" type="checkbox" checked> Brickljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -2528,6 +2555,8 @@ new MutationObserver(refresh).observe(select,{attributes:true});new MutationObse
 
 (async()=>{await initLibrary();if(cloud)await cloudTask(async()=>{const {data,error}=await cloud.auth.getSession();if(error)throw Error(error.message);if(data.session)await switchCloud(data.session.user);});else cloudMessage('Molntjänsten kunde inte laddas. Lokalt bibliotek fungerar fortfarande.');})();
 
+
+(()=>{const tools=document.getElementById('primeTools');if(!tools)return;const b=document.createElement('button');b.id='primeFullscreen';b.type='button';function sync(){const on=!!document.fullscreenElement;b.textContent=on?'↙':'⛶';b.title=on?'Avsluta helskärm':'Helskärm';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));}b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Helskärm stöds inte i denna webbläsare.');}catch(e){alert('Helskärm kunde inte aktiveras i denna webbläsare.');}};tools.prepend(b);document.addEventListener('fullscreenchange',sync);sync();})();
 </script>
 </body>
 </html>
