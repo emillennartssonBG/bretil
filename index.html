@@ -268,7 +268,7 @@ body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-opt
 <body>
 <header>
 <h1><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg><span>Mentor</span><svg class="brand-ornament" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12H30L39 7 48 12 39 17 30 12M48 12H65M65 12L77 3 98 12 77 21Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M77 7L89 12 77 17 70 12Z" fill="currentColor" opacity=".65"/></svg></h1>
-<p class="brand-tagline">The art of better decisions</p><span class="brand-version">Version 4.10.24 – Mentor</span>
+<p class="brand-tagline">The art of better decisions</p><span class="brand-version">Version 4.10.25 – Mentor</span>
 <button id="openSettings" aria-label="Inställningar" title="Inställningar">⚙</button><dialog id="settings"><button id="closeSettings" aria-label="Stäng">✕</button><h2>Inställningar</h2><h3>Spelinformation</h3><label>Pipräkning <select id="pipMode"><option value="off">Av</option><option value="origin">Ursprungsposition</option><option value="all">Samtliga bräden</option><option value="after">Efter svar</option></select></label><p><label><input type="checkbox" id="pipDiff"> Visa pipdifferens</label></p><p><label>Visa förflyttningspilar <select id="arrowMode"><option value="always">Alltid</option><option value="after">Efter bekräftat svar</option><option value="off">Aldrig</option></select></label></p><p><label><input type="checkbox" id="directionVisible" checked> Visa färdriktning på originalbrädet</label></p><p><label>Piltjocklek <input id="directionWidth" type="range" min="2" max="8" value="8"></label></p><p><label>Pilens opacitet <input id="directionOpacity" type="range" min="20" max="100" step="5" value="50"></label></p><h3>Ljud och effekter</h3><div class="effects"><label><input id="effectConfetti" type="checkbox" checked> Konfetti</label><label><input id="effectSound" type="checkbox" checked> Ljud</label><label><input id="checkerSound" type="checkbox" checked> Brickljud</label><label><input id="effectVibration" type="checkbox" checked> Vibration</label></div><label>Volym <input id="volume" type="range" min="0" max="100" value="65"> <output id="volumeValue">65 %</output></label><p><button id="testSound">Testa rätt</button> <button id="testWrong">Testa fel</button> <button id="testConfetti">Testa konfetti</button> <button id="testVibration">Testa vibration</button></p><p id="effectStatus" aria-live="polite"></p><h3>Träningsinställningar</h3><p><label for="equityFilter">Minsta equityförlust: </label><select id="equityFilter"><option value="0">Alla analyserade drag</option><option value="0.02">0,020</option><option value="0.04">0,040</option><option value="0.08" selected>0,080</option><option value="0.16">0,160</option><option value="0.32">0,320</option></select></p><p><label>Frågeordning <select id="questionOrder"><option value="random">Slumpmässigt utan upprepning</option><option value="largest">Största misstagen först</option></select></label></p><p id="settingsStatus" aria-live="polite"></p><details id="diagnostics"><summary>Diagnostik – frågeurval</summary><p class="small">Lokal logg från version 4.5.2. Äldre visningar kan inte rekonstrueras.</p><button id="diagRefresh" type="button">Uppdatera</button><button id="diagCopy" type="button">Kopiera diagnostik</button><p id="diagStatus" aria-live="polite"></p><textarea id="diagReport" readonly rows="15" style="width:100%;font-size:12px" aria-label="Diagnostikrapport"></textarea></details></dialog></header>
 
 <main>
@@ -2682,6 +2682,23 @@ body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-opt
 /* Desktop only: compact primary action, preserve mobile layout. */
 @media (orientation:landscape) and (min-height:601px) and (pointer:fine) and (hover:hover){
 body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox :is(#practiceConfirm,#mentorNext){flex:0 1 300px!important;width:300px!important;max-width:100%!important;min-height:44px!important;}
+}
+</style>
+<style>
+/* Desktop: stable primary action; independent analysis controls. */
+@media (orientation:landscape) and (min-height:601px) and (min-width:1000px) and (pointer:fine) and (hover:hover){
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 330px 48px minmax(0,1fr);grid-template-rows:16px 44px 44px 26px;gap:4px!important;align-items:center!important;justify-items:center;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #practiceStatus{grid-column:2/5;grid-row:1;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #practiceUndo{grid-column:2;grid-row:2;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeConfidence{grid-column:3;grid-row:2;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox :is(#practiceConfirm,#mentorNext){grid-column:3;grid-row:3;justify-self:center;margin:0!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #mentorNext{clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%);padding-right:24px!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeOptions{grid-column:4;grid-row:3;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeSkip{grid-column:3;grid-row:4;margin:0!important;min-height:24px!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox :is(#primeResultToggle,#primeReplay,#primeCompare){grid-column:5;justify-self:center;max-width:100%;white-space:normal;margin:0!important;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeResultToggle{grid-row:1/3;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeReplay{grid-row:3;}
+body.mode-training #quizPanel:has(#practiceBox:not([hidden])):not(:has(.show-options)) #practiceBox #primeCompare{grid-row:4;min-height:26px!important;}
 }
 </style>
 </html>
